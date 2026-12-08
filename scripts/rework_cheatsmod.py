@@ -211,6 +211,18 @@ def rewrite_supply_and_entities():
 \t{mass 100}
 }
 """
+    mace_probe_def = """{actor
+\t(include "/properties/ammo_box.ext")
+\t{extension "../ammo_cheatsmod/inf_crate.mdl"}
+\t{props "type_21_rocket_booster_stat" "cheatsmod_mace_probe"}
+\t{mass 1}
+}
+"""
+    stub_txt = "; Empty stub (populated by optional CheatsMod MACE Japan Infantry Addon)\r\n"
+    for stub_name in ("mace_humans.mi", "mace_human_tags.mi"):
+        with open(os.path.join(MOD, "resource", "cheats", stub_name), "w", encoding="utf-8", newline="") as f:
+            f.write(stub_txt)
+
     ent_pak = os.path.join(MOD, "resource", "entity", "entity.pak")
     tmp_pak = ent_pak + ".tmp"
     at_assets = {}
@@ -236,6 +248,7 @@ def rewrite_supply_and_entities():
                 or nl.startswith("inventory/mine_ap/")
                 or nl.startswith("inventory/mine_s_cheat/")
                 or nl == "service/ammo_cheatsmod_global/ammo_cheatsmod_global.def"
+                or nl == "service/cheatsmod_mace_probe/cheatsmod_mace_probe.def"
             ):
                 continue
             zout.writestr(item, zin.read(item.filename))
@@ -248,8 +261,9 @@ def rewrite_supply_and_entities():
             zout.writestr(f"inventory/mine_s_cheat/{fname}", data)
         zout.writestr("inventory/mine_s_cheat/mine_s_cheat.def", mine_ap_def.encode("utf-8"))
         zout.writestr("service/ammo_cheatsmod_global/ammo_cheatsmod_global.def", ammo_global_def.encode("utf-8"))
+        zout.writestr("service/cheatsmod_mace_probe/cheatsmod_mace_probe.def", mace_probe_def.encode("utf-8"))
     os.replace(tmp_pak, ent_pak)
-    print("Updated entity.pak (matching mine folders + cheat_mine_drop/cheatsmod_inf_ammo props).")
+    print("Updated entity.pak (matching mine folders + cheat_mine_drop/cheatsmod_inf_ammo/mace_probe + human stubs).")
 
     # 3. Update gamelogic.pak: add fast lightweight m1a1_cheat.mine & s_cheat.mine stuff definitions
     m1a1_cheat_mine = """{from "pattern antitank"
@@ -1569,6 +1583,8 @@ def generate_custom_button_icons():
         } | {
             "interface/scene/unit_icon/whitesnoop/flags/eng_00.tga",
             "interface/scene/unit_icon/whitesnoop/flags/eng_01.tga",
+            "interface/scene/unit_icon/whitesnoop/flags/jpn_00.tga",
+            "interface/scene/unit_icon/whitesnoop/flags/jpn_01.tga",
         }
 
         for item in zin.infolist():
@@ -1616,8 +1632,32 @@ def generate_custom_button_icons():
             fim.save(buf, format="TGA")
             zout.writestr(f"interface/scene/unit_icon/whitesnoop/flags/eng_{st}.tga", buf.getvalue())
 
+        # Generate 144x72 Japanese Rising Sun flag button icons (jpn_00.tga, jpn_01.tga) standalone
+        jp_inner = Image.new("RGBA", (136, 64), (242, 238, 230, 255))
+        jp_draw = ImageDraw.Draw(jp_inner)
+        cx_j, cy_j = 56, 32
+        red_col = (188, 24, 34, 255)
+        for ray_i in range(16):
+            a1 = math.radians(ray_i * 22.5 - 5.625)
+            a2 = math.radians(ray_i * 22.5 + 5.625)
+            r_far = 180
+            p1 = (cx_j + r_far * math.cos(a1), cy_j + r_far * math.sin(a1))
+            p2 = (cx_j + r_far * math.cos(a2), cy_j + r_far * math.sin(a2))
+            jp_draw.polygon([(cx_j, cy_j), p1, p2], fill=red_col)
+        jp_draw.ellipse((cx_j - 16, cy_j - 16, cx_j + 16, cy_j + 16), fill=red_col)
+        jp_draw.rectangle((0, 0, 135, 63), outline=(40, 35, 30, 255), width=1)
+        jp_base = Image.new("RGBA", (144, 72), (6, 6, 6, 255))
+        jp_base.paste(jp_inner, (4, 4), jp_inner)
+        jp_hover = Image.new("RGBA", (144, 72), (6, 6, 6, 255))
+        jp_bright = ImageEnhance.Brightness(jp_inner).enhance(1.22)
+        jp_hover.paste(jp_bright, (4, 4), jp_bright)
+        for st, fim in (("00", jp_base), ("01", jp_hover)):
+            buf = io.BytesIO()
+            fim.save(buf, format="TGA")
+            zout.writestr(f"interface/scene/unit_icon/whitesnoop/flags/jpn_{st}.tga", buf.getvalue())
+
     os.replace(tmp_pak, iface_pak)
-    print(f"Generated {len(icon_specs)} native-style 3-state TGA icons + UK Union Jack flag in interface.pak.")
+    print(f"Generated {len(icon_specs)} native-style 3-state TGA icons + UK & Japan flags in interface.pak.")
 
 
 def build_injected_human_blocks():
@@ -1664,9 +1704,9 @@ def build_injected_human_blocks():
 
 
 def build_single_unit_buttons():
-    """Return 50 faction-specific Single Infantry reinforcement buttons (10 roles x 5 playable factions)."""
+    """Return 60 faction-specific Single Infantry reinforcement buttons (10 roles x 5 base factions + Japan)."""
     out = []
-    for _cid, _tfac, bfac, entries in roster_data.SINGLE_UNIT_ROSTER:
+    for _cid, _tfac, bfac, entries in roster_data.SINGLE_UNIT_ROSTER + roster_data.JPN_SINGLE_UNIT_ROSTER:
         for slot, lbl, _br, ic, h in entries:
             out.append(
                 f'\t\t\t{{"cheat_infantrysingle_{bfac}_{slot:02d}"\n'
@@ -1708,6 +1748,129 @@ def build_uk_unit_buttons():
     return "\n".join(out) + "\n"
 
 
+def build_jpn_and_mace_unit_buttons():
+    """Return Imperial Japan buttons (75) and MACE Unique all-faction buttons."""
+    out = []
+    for _mval, pref, kind, _ctag, _fbtag, entries in roster_data.JPN_VEHICLE_CATEGORIES:
+        for idx, _ent, icon, lbl, _cc in entries:
+            bname = f"cheat_jpn_art_{idx:02d}" if kind == "art" else f"cheat_jpn_tank_{pref}_{idx:02d}"
+            out.append(
+                f'\t\t\t{{"{bname}"\n'
+                f'\t\t\t\t{{state hidden}}\n'
+                f'\t\t\t\t{{text "{lbl}"}}\n'
+                f'\t\t\t\t{{image "{icon}"}}\n'
+                f'\t\t\t\t{{hint ""}}\n'
+                f'\t\t\t\t{{count -1}}\n'
+                f'\t\t\t\t{{score 0}}\n'
+                f'\t\t\t\t{{delay 0}}\n'
+                f'\t\t\t\t{{eventStart "cheat_click"}}\n'
+                f'\t\t\t\t{{eventEnd "cheatmod/spawn/{kind}/{idx}"}}\n'
+                f'\t\t\t\t{{waypoint "7901"}}\n'
+                f'\t\t\t}}'
+            )
+    for _cid, fac_key, _mval, pref, kind, _ctag, entries in roster_data.MACE_UNIQUE_CATEGORIES:
+        for idx, _ent, icon, lbl, _cc in entries:
+            bname = f"cheat_mace_{fac_key}_art_{idx:02d}" if kind == "art" else f"cheat_mace_{fac_key}_tank_{pref}_{idx:02d}"
+            out.append(
+                f'\t\t\t{{"{bname}"\n'
+                f'\t\t\t\t{{state hidden}}\n'
+                f'\t\t\t\t{{text "{lbl}"}}\n'
+                f'\t\t\t\t{{image "{icon}"}}\n'
+                f'\t\t\t\t{{hint ""}}\n'
+                f'\t\t\t\t{{count -1}}\n'
+                f'\t\t\t\t{{score 0}}\n'
+                f'\t\t\t\t{{delay 0}}\n'
+                f'\t\t\t\t{{eventStart "cheat_click"}}\n'
+                f'\t\t\t\t{{eventEnd "cheatmod/spawn/mace/{idx}"}}\n'
+                f'\t\t\t\t{{waypoint "7901"}}\n'
+                f'\t\t\t}}'
+            )
+    return "\n".join(out) + "\n"
+
+
+def make_detect_mace_trigger():
+    """Run once at startup to detect MACE (via marked_for_conquest prop probe) and optional Japan Infantry Addon."""
+    return """\t\t\t{"cheats/detect_mace"
+\t\t\t\t{condition
+\t\t\t\t}
+\t\t\t\t{actions
+\t\t\t\t\t{"delay"
+\t\t\t\t\t\t{time 0.1}
+\t\t\t\t\t}
+\t\t\t\t\t{"spawn"
+\t\t\t\t\t\t{entity "cheatsmod_mace_probe"}
+\t\t\t\t\t\t{waypoint "7900"}
+\t\t\t\t\t}
+\t\t\t\t\t{"delay"
+\t\t\t\t\t\t{time 0.3}
+\t\t\t\t\t}
+\t\t\t\t\t{"if"
+\t\t\t\t\t\t{condition
+\t\t\t\t\t\t\t{type entities}
+\t\t\t\t\t\t\t{selector
+\t\t\t\t\t\t\t\t{source advanced}
+\t\t\t\t\t\t\t\t{ignore_captured_by_user 0}
+\t\t\t\t\t\t\t\t{group
+\t\t\t\t\t\t\t\t\t{include
+\t\t\t\t\t\t\t\t\t\t{prop
+\t\t\t\t\t\t\t\t\t\t\t{prop cheatsmod_mace_probe}
+\t\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t\t\t{tag
+\t\t\t\t\t\t\t\t\t\t\t{tag marked_for_conquest}
+\t\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t}
+\t\t\t\t\t\t{"set_i"
+\t\t\t\t\t\t\t{var "cheat_mace_active$"}
+\t\t\t\t\t\t\t{op "="}
+\t\t\t\t\t\t\t{value 1}
+\t\t\t\t\t\t}
+\t\t\t\t\t}
+\t\t\t\t\t{"if"
+\t\t\t\t\t\t{condition
+\t\t\t\t\t\t\t{type entities}
+\t\t\t\t\t\t\t{selector
+\t\t\t\t\t\t\t\t{source advanced}
+\t\t\t\t\t\t\t\t{ignore_captured_by_user 0}
+\t\t\t\t\t\t\t\t{group
+\t\t\t\t\t\t\t\t\t{select
+\t\t\t\t\t\t\t\t\t\t{tag
+\t\t\t\t\t\t\t\t\t\t\t{tag cheat_jpn_crew}
+\t\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t\t{include
+\t\t\t\t\t\t\t\t\t\t{tag
+\t\t\t\t\t\t\t\t\t\t\t{tag hidden}
+\t\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t}
+\t\t\t\t\t\t{"set_i"
+\t\t\t\t\t\t\t{var "cheat_jpn_inf_active$"}
+\t\t\t\t\t\t\t{op "="}
+\t\t\t\t\t\t\t{value 1}
+\t\t\t\t\t\t}
+\t\t\t\t\t}
+\t\t\t\t\t{"delete"
+\t\t\t\t\t\t{selector
+\t\t\t\t\t\t\t{source advanced}
+\t\t\t\t\t\t\t{ignore_captured_by_user 0}
+\t\t\t\t\t\t\t{group
+\t\t\t\t\t\t\t\t{include
+\t\t\t\t\t\t\t\t\t{prop
+\t\t\t\t\t\t\t\t\t\t{prop cheatsmod_mace_probe}
+\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t}
+\t\t\t\t\t}
+\t\t\t\t}
+\t\t\t}"""
+
+
 def make_country_set_trigger():
     return """\t\t\t{"cheats/country_set"
 \t\t\t\t{condition
@@ -1726,14 +1889,43 @@ def make_country_set_trigger():
 \t\t\t\t\t{"if"
 \t\t\t\t\t\t{condition
 \t\t\t\t\t\t\t{type cmp_i}
-\t\t\t\t\t\t\t{var "cheatcountry$"}
-\t\t\t\t\t\t\t{op ">"}
-\t\t\t\t\t\t\t{value 6}
+\t\t\t\t\t\t\t{var "cheat_mace_active$"}
+\t\t\t\t\t\t\t{op "=="}
+\t\t\t\t\t\t\t{value 0}
 \t\t\t\t\t\t}
-\t\t\t\t\t\t{"set_i"
-\t\t\t\t\t\t\t{var "cheatcountry$"}
-\t\t\t\t\t\t\t{op "="}
+\t\t\t\t\t\t{"if"
+\t\t\t\t\t\t\t{condition
+\t\t\t\t\t\t\t\t{type cmp_i}
+\t\t\t\t\t\t\t\t{var "cheatcountry$"}
+\t\t\t\t\t\t\t\t{op ">"}
+\t\t\t\t\t\t\t\t{value 6}
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t{"set_i"
+\t\t\t\t\t\t\t\t{var "cheatcountry$"}
+\t\t\t\t\t\t\t\t{op "="}
+\t\t\t\t\t\t\t\t{value 1}
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t}
+\t\t\t\t\t}
+\t\t\t\t\t{"if"
+\t\t\t\t\t\t{condition
+\t\t\t\t\t\t\t{type cmp_i}
+\t\t\t\t\t\t\t{var "cheat_mace_active$"}
+\t\t\t\t\t\t\t{op "=="}
 \t\t\t\t\t\t\t{value 1}
+\t\t\t\t\t\t}
+\t\t\t\t\t\t{"if"
+\t\t\t\t\t\t\t{condition
+\t\t\t\t\t\t\t\t{type cmp_i}
+\t\t\t\t\t\t\t\t{var "cheatcountry$"}
+\t\t\t\t\t\t\t\t{op ">"}
+\t\t\t\t\t\t\t\t{value 7}
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t{"set_i"
+\t\t\t\t\t\t\t\t{var "cheatcountry$"}
+\t\t\t\t\t\t\t\t{op "="}
+\t\t\t\t\t\t\t\t{value 1}
+\t\t\t\t\t\t\t}
 \t\t\t\t\t\t}
 \t\t\t\t\t}
 \t\t\t\t\t{"delay"
@@ -1764,6 +1956,7 @@ def make_flag_county_trigger():
         (4, "changecountry_rus"),
         (5, "changecountry_jap"),
         (6, "changecountry_brit"),
+        (7, "changecountry_jpn"),
     ]
     blocks = []
     for cid, btn in flags:
@@ -1814,6 +2007,7 @@ def make_country_start_trigger():
         (3, "cheat_infantry_eng"),
         (4, "cheat_infantry_rus"),
         (6, "cheat_infantry_brit"),
+        (7, "cheat_infantry_jpn"),
     ]
     blocks = []
     for cid, tg in mapping:
@@ -1890,23 +2084,79 @@ def make_country_start_trigger():
 
 def make_single_infantry_show_hide_triggers():
     trigs = []
-    for cid, _tfac, bfac, _es in roster_data.SINGLE_UNIT_ROSTER:
+    for cid, _tfac, bfac, _es in roster_data.SINGLE_UNIT_ROSTER + roster_data.JPN_SINGLE_UNIT_ROSTER:
+        if cid == 7:
+            show_cond = (
+                f'\t\t\t\t{{condition\n'
+                f'\t\t\t\t\t{{expression "1 & 2 & 3"}}\n'
+                f'\t\t\t\t\t{{terms\n'
+                f'\t\t\t\t\t\t{{"1.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value {cid}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value 4}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"3.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheat_jpn_inf_active$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value 1}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}'
+            )
+            hide_terms = (
+                f'\t\t\t\t\t\t{{"1.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value {cid}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value 4}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"3.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheat_jpn_inf_active$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value 1}}\n'
+                f'\t\t\t\t\t\t}}'
+            )
+        else:
+            show_cond = (
+                f'\t\t\t\t{{condition\n'
+                f'\t\t\t\t\t{{terms\n'
+                f'\t\t\t\t\t\t{{"1.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value {cid}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value 4}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}'
+            )
+            hide_terms = (
+                f'\t\t\t\t\t\t{{"1.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value {cid}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value 4}}\n'
+                f'\t\t\t\t\t\t}}'
+            )
         trigs.append(
             f'\t\t\t{{"cheat_menu/show/infantry/4:single_{bfac}"\n'
-            f'\t\t\t\t{{condition\n'
-            f'\t\t\t\t\t{{terms\n'
-            f'\t\t\t\t\t\t{{"1.cmp_i"\n'
-            f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
-            f'\t\t\t\t\t\t\t{{op "=="}}\n'
-            f'\t\t\t\t\t\t\t{{value {cid}}}\n'
-            f'\t\t\t\t\t\t}}\n'
-            f'\t\t\t\t\t\t{{"2.cmp_i"\n'
-            f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
-            f'\t\t\t\t\t\t\t{{op "=="}}\n'
-            f'\t\t\t\t\t\t\t{{value 4}}\n'
-            f'\t\t\t\t\t\t}}\n'
-            f'\t\t\t\t\t}}\n'
-            f'\t\t\t\t}}\n'
+            f'{show_cond}\n'
             f'\t\t\t\t{{actions\n'
             f'\t\t\t\t\t{{"reinforcement"\n'
             f'\t\t\t\t\t\t{{operation show}}\n'
@@ -1923,16 +2173,7 @@ def make_single_infantry_show_hide_triggers():
             f'\t\t\t\t{{condition\n'
             f'\t\t\t\t\t{{type 1}}\n'
             f'\t\t\t\t\t{{terms\n'
-            f'\t\t\t\t\t\t{{"1.cmp_i"\n'
-            f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
-            f'\t\t\t\t\t\t\t{{op "!="}}\n'
-            f'\t\t\t\t\t\t\t{{value {cid}}}\n'
-            f'\t\t\t\t\t\t}}\n'
-            f'\t\t\t\t\t\t{{"2.cmp_i"\n'
-            f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
-            f'\t\t\t\t\t\t\t{{op "!="}}\n'
-            f'\t\t\t\t\t\t\t{{value 4}}\n'
-            f'\t\t\t\t\t\t}}\n'
+            f'{hide_terms}\n'
             f'\t\t\t\t\t}}\n'
             f'\t\t\t\t}}\n'
             f'\t\t\t\t{{actions\n'
@@ -1953,7 +2194,7 @@ def make_single_infantry_spawn_triggers():
     trigs = []
     for slot in range(1, 11):
         blocks = []
-        for cid, tfac, _bfac, _es in roster_data.SINGLE_UNIT_ROSTER:
+        for cid, tfac, _bfac, _es in roster_data.SINGLE_UNIT_ROSTER + roster_data.JPN_SINGLE_UNIT_ROSTER:
             blocks.append(
                 f'\t\t\t\t\t{{"if"\n'
                 f'\t\t\t\t\t\t{{condition\n'
@@ -2167,6 +2408,442 @@ def make_uk_menu_and_spawn_triggers():
     return "\n".join(trigs)
 
 
+def make_jpn_menu_and_spawn_triggers():
+    """Return Imperial Japan show/hide/spawn triggers (auto-shown only when MACE is detected)."""
+    trigs = []
+    for mval, pref, kind, _jpn_ctag, _fb_ctag, _es in roster_data.JPN_VEHICLE_CATEGORIES:
+        if kind == "tank":
+            tname = f"cheat_menu/tanks/jpn/{pref}"
+            wcard = f"cheat_jpn_tank_{pref}*"
+        else:
+            tname = "cheat_menu/art/jpn"
+            wcard = "cheat_jpn_art*"
+        trigs.append(
+            f'\t\t\t{{"{tname}"\n'
+            f'\t\t\t\t{{condition\n'
+            f'\t\t\t\t\t{{expression "1 & 2 & 3"}}\n'
+            f'\t\t\t\t\t{{terms\n'
+            f'\t\t\t\t\t\t{{"1.cmp_i"\n'
+            f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+            f'\t\t\t\t\t\t\t{{op "=="}}\n'
+            f'\t\t\t\t\t\t\t{{value 7}}\n'
+            f'\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+            f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+            f'\t\t\t\t\t\t\t{{op "=="}}\n'
+            f'\t\t\t\t\t\t\t{{value {mval}}}\n'
+            f'\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t\t{{"3.cmp_i"\n'
+            f'\t\t\t\t\t\t\t{{var "cheat_mace_active$"}}\n'
+            f'\t\t\t\t\t\t\t{{op "=="}}\n'
+            f'\t\t\t\t\t\t\t{{value 1}}\n'
+            f'\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t}}\n'
+            f'\t\t\t\t}}\n'
+            f'\t\t\t\t{{actions\n'
+            f'\t\t\t\t\t{{"reinforcement"\n'
+            f'\t\t\t\t\t\t{{operation show}}\n'
+            f'\t\t\t\t\t\t{{name "{wcard}"}}\n'
+            f'\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t{{"trigger"\n'
+            f'\t\t\t\t\t\t{{name "{tname}"}}\n'
+            f'\t\t\t\t\t}}\n'
+            f'\t\t\t\t}}\n'
+            f'\t\t\t}}'
+        )
+    trigs.append(
+        '\t\t\t{"cheat_menu/tanks/hide/jpn"\n'
+        '\t\t\t\t{condition\n'
+        '\t\t\t\t\t{type 1}\n'
+        '\t\t\t\t\t{terms\n'
+        '\t\t\t\t\t\t{"1.cmp_i"\n'
+        '\t\t\t\t\t\t\t{var "cheatcountry$"}\n'
+        '\t\t\t\t\t\t\t{op "!="}\n'
+        '\t\t\t\t\t\t\t{value 7}\n'
+        '\t\t\t\t\t\t}\n'
+        '\t\t\t\t\t\t{"2.cmp_i"\n'
+        '\t\t\t\t\t\t\t{var "cheatmenu$"}\n'
+        '\t\t\t\t\t\t\t{op "<<"}\n'
+        '\t\t\t\t\t\t\t{value 9}\n'
+        '\t\t\t\t\t\t}\n'
+        '\t\t\t\t\t\t{"3.cmp_i"\n'
+        '\t\t\t\t\t\t\t{var "cheat_mace_active$"}\n'
+        '\t\t\t\t\t\t\t{op "!="}\n'
+        '\t\t\t\t\t\t\t{value 1}\n'
+        '\t\t\t\t\t\t}\n'
+        '\t\t\t\t\t}\n'
+        '\t\t\t\t}\n'
+        '\t\t\t\t{actions\n'
+        '\t\t\t\t\t{"reinforcement"\n'
+        '\t\t\t\t\t\t{operation hide}\n'
+        '\t\t\t\t\t\t{name "cheat_jpn_tank*"}\n'
+        '\t\t\t\t\t}\n'
+        '\t\t\t\t\t{"trigger"\n'
+        '\t\t\t\t\t\t{name "cheat_menu/tanks/hide/jpn"}\n'
+        '\t\t\t\t\t}\n'
+        '\t\t\t\t}\n'
+        '\t\t\t}'
+    )
+    trigs.append(
+        '\t\t\t{"cheat_menu/art/hide/jpn"\n'
+        '\t\t\t\t{condition\n'
+        '\t\t\t\t\t{type 1}\n'
+        '\t\t\t\t\t{terms\n'
+        '\t\t\t\t\t\t{"1.cmp_i"\n'
+        '\t\t\t\t\t\t\t{var "cheatcountry$"}\n'
+        '\t\t\t\t\t\t\t{op "!="}\n'
+        '\t\t\t\t\t\t\t{value 7}\n'
+        '\t\t\t\t\t\t}\n'
+        '\t\t\t\t\t\t{"2.cmp_i"\n'
+        '\t\t\t\t\t\t\t{var "cheatmenu$"}\n'
+        '\t\t\t\t\t\t\t{op "!="}\n'
+        '\t\t\t\t\t\t\t{value 13}\n'
+        '\t\t\t\t\t\t}\n'
+        '\t\t\t\t\t\t{"3.cmp_i"\n'
+        '\t\t\t\t\t\t\t{var "cheat_mace_active$"}\n'
+        '\t\t\t\t\t\t\t{op "!="}\n'
+        '\t\t\t\t\t\t\t{value 1}\n'
+        '\t\t\t\t\t\t}\n'
+        '\t\t\t\t\t}\n'
+        '\t\t\t\t}\n'
+        '\t\t\t\t{actions\n'
+        '\t\t\t\t\t{"reinforcement"\n'
+        '\t\t\t\t\t\t{operation hide}\n'
+        '\t\t\t\t\t\t{name "cheat_jpn_art*"}\n'
+        '\t\t\t\t\t}\n'
+        '\t\t\t\t\t{"trigger"\n'
+        '\t\t\t\t\t\t{name "cheat_menu/art/hide/jpn"}\n'
+        '\t\t\t\t\t}\n'
+        '\t\t\t\t}\n'
+        '\t\t\t}'
+    )
+
+    for mval, pref, kind, jpn_ctag, fb_ctag, entries in roster_data.JPN_VEHICLE_CATEGORIES:
+        for idx, ent, _icon, _lbl, cc in entries:
+            tname = f"cheats/art/jpn/{idx}" if kind == "art" else f"cheats/tanks/jpn/{pref}/{idx}"
+            trigs.append(
+                f'\t\t\t{{"{tname}"\n'
+                f'\t\t\t\t{{condition\n'
+                f'\t\t\t\t\t{{terms\n'
+                f'\t\t\t\t\t\t{{"1.event"\n'
+                f'\t\t\t\t\t\t\t{{id "cheatmod/spawn/{kind}/{idx}"}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value {mval}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"3.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value 7}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"4.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheat_mace_active$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value 1}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}\n'
+                f'\t\t\t\t{{actions\n'
+                f'\t\t\t\t\t{{"if"\n'
+                f'\t\t\t\t\t\t{{condition\n'
+                f'\t\t\t\t\t\t\t{{type cmp_i}}\n'
+                f'\t\t\t\t\t\t\t{{var "cheat_jpn_inf_active$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value 1}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"loop" {cc}\n'
+                f'\t\t\t\t\t\t\t{{"actor_to_waypoint"\n'
+                f'\t\t\t\t\t\t\t\t{{selector\n'
+                f'\t\t\t\t\t\t\t\t\t{{ignore_captured_by_user 0}}\n'
+                f'\t\t\t\t\t\t\t\t\t{{tag {jpn_ctag}}}\n'
+                f'\t\t\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t\t\t{{waypoint "7902"}}\n'
+                f'\t\t\t\t\t\t\t\t{{clone}}\n'
+                f'\t\t\t\t\t\t\t\t{{approach teleport}}\n'
+                f'\t\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"if"\n'
+                f'\t\t\t\t\t\t{{condition\n'
+                f'\t\t\t\t\t\t\t{{type cmp_i}}\n'
+                f'\t\t\t\t\t\t\t{{var "cheat_jpn_inf_active$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value 0}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"loop" {cc}\n'
+                f'\t\t\t\t\t\t\t{{"actor_to_waypoint"\n'
+                f'\t\t\t\t\t\t\t\t{{selector\n'
+                f'\t\t\t\t\t\t\t\t\t{{ignore_captured_by_user 0}}\n'
+                f'\t\t\t\t\t\t\t\t\t{{tag {fb_ctag}}}\n'
+                f'\t\t\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t\t\t{{waypoint "7902"}}\n'
+                f'\t\t\t\t\t\t\t\t{{clone}}\n'
+                f'\t\t\t\t\t\t\t\t{{approach teleport}}\n'
+                f'\t\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"spawn"\n'
+                f'\t\t\t\t\t\t{{entity "{ent}"}}\n'
+                f'\t\t\t\t\t\t{{waypoint "7900"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"call"\n'
+                f'\t\t\t\t\t\t{{function "tankgetsfilled"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"event"\n'
+                f'\t\t\t\t\t\t{{event "cheatmod/spawn/{kind}/{idx}"}}\n'
+                f'\t\t\t\t\t\t{{mode reset}}\n'
+                f'\t\t\t\t\t\t{{delay 0}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"trigger"\n'
+                f'\t\t\t\t\t\t{{name "{tname}"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}\n'
+                f'\t\t\t}}'
+            )
+    return "\n".join(trigs)
+
+
+def make_mace_unique_menu_and_spawn_triggers():
+    """Return all-faction unique MACE vehicle & artillery show/hide/spawn triggers (auto-shown only when MACE is active)."""
+    trigs = []
+    hide_facs = {}
+    for cid, fac_key, mval, pref, kind, _ctag, _es in roster_data.MACE_UNIQUE_CATEGORIES:
+        if kind == "tank":
+            tname = f"cheat_menu/mace/{fac_key}/{pref}"
+            wcard = f"cheat_mace_{fac_key}_tank_{pref}*"
+            hide_facs.setdefault((cid, fac_key), set()).add("tank")
+        else:
+            tname = f"cheat_menu/mace/{fac_key}/art"
+            wcard = f"cheat_mace_{fac_key}_art*"
+            hide_facs.setdefault((cid, fac_key), set()).add("art")
+        trigs.append(
+            f'\t\t\t{{"{tname}"\n'
+            f'\t\t\t\t{{condition\n'
+            f'\t\t\t\t\t{{expression "1 & 2 & 3"}}\n'
+            f'\t\t\t\t\t{{terms\n'
+            f'\t\t\t\t\t\t{{"1.cmp_i"\n'
+            f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+            f'\t\t\t\t\t\t\t{{op "=="}}\n'
+            f'\t\t\t\t\t\t\t{{value {cid}}}\n'
+            f'\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+            f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+            f'\t\t\t\t\t\t\t{{op "=="}}\n'
+            f'\t\t\t\t\t\t\t{{value {mval}}}\n'
+            f'\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t\t{{"3.cmp_i"\n'
+            f'\t\t\t\t\t\t\t{{var "cheat_mace_active$"}}\n'
+            f'\t\t\t\t\t\t\t{{op "=="}}\n'
+            f'\t\t\t\t\t\t\t{{value 1}}\n'
+            f'\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t}}\n'
+            f'\t\t\t\t}}\n'
+            f'\t\t\t\t{{actions\n'
+            f'\t\t\t\t\t{{"reinforcement"\n'
+            f'\t\t\t\t\t\t{{operation show}}\n'
+            f'\t\t\t\t\t\t{{name "{wcard}"}}\n'
+            f'\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t{{"trigger"\n'
+            f'\t\t\t\t\t\t{{name "{tname}"}}\n'
+            f'\t\t\t\t\t}}\n'
+            f'\t\t\t\t}}\n'
+            f'\t\t\t}}'
+        )
+
+    for (cid, fac_key), kinds in sorted(hide_facs.items()):
+        if "tank" in kinds:
+            trigs.append(
+                f'\t\t\t{{"cheat_menu/mace/hide/{fac_key}/tank"\n'
+                f'\t\t\t\t{{condition\n'
+                f'\t\t\t\t\t{{type 1}}\n'
+                f'\t\t\t\t\t{{terms\n'
+                f'\t\t\t\t\t\t{{"1.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value {cid}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "<<"}}\n'
+                f'\t\t\t\t\t\t\t{{value 9}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"3.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheat_mace_active$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value 1}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}\n'
+                f'\t\t\t\t{{actions\n'
+                f'\t\t\t\t\t{{"reinforcement"\n'
+                f'\t\t\t\t\t\t{{operation hide}}\n'
+                f'\t\t\t\t\t\t{{name "cheat_mace_{fac_key}_tank*"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"trigger"\n'
+                f'\t\t\t\t\t\t{{name "cheat_menu/mace/hide/{fac_key}/tank"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}\n'
+                f'\t\t\t}}'
+            )
+        if "art" in kinds:
+            trigs.append(
+                f'\t\t\t{{"cheat_menu/mace/hide/{fac_key}/art"\n'
+                f'\t\t\t\t{{condition\n'
+                f'\t\t\t\t\t{{type 1}}\n'
+                f'\t\t\t\t\t{{terms\n'
+                f'\t\t\t\t\t\t{{"1.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value {cid}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value 13}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"3.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheat_mace_active$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "!="}}\n'
+                f'\t\t\t\t\t\t\t{{value 1}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}\n'
+                f'\t\t\t\t{{actions\n'
+                f'\t\t\t\t\t{{"reinforcement"\n'
+                f'\t\t\t\t\t\t{{operation hide}}\n'
+                f'\t\t\t\t\t\t{{name "cheat_mace_{fac_key}_art*"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"trigger"\n'
+                f'\t\t\t\t\t\t{{name "cheat_menu/mace/hide/{fac_key}/art"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}\n'
+                f'\t\t\t}}'
+            )
+
+    for cid, fac_key, mval, pref, kind, ctag, entries in roster_data.MACE_UNIQUE_CATEGORIES:
+        for idx, ent, _icon, _lbl, cc in entries:
+            tname = f"cheats/mace/{fac_key}/art/{idx}" if kind == "art" else f"cheats/mace/{fac_key}/{pref}/{idx}"
+            trigs.append(
+                f'\t\t\t{{"{tname}"\n'
+                f'\t\t\t\t{{condition\n'
+                f'\t\t\t\t\t{{terms\n'
+                f'\t\t\t\t\t\t{{"1.event"\n'
+                f'\t\t\t\t\t\t\t{{id "cheatmod/spawn/mace/{idx}"}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"2.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatmenu$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value {mval}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"3.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheatcountry$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value {cid}}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t{{"4.cmp_i"\n'
+                f'\t\t\t\t\t\t\t{{var "cheat_mace_active$"}}\n'
+                f'\t\t\t\t\t\t\t{{op "=="}}\n'
+                f'\t\t\t\t\t\t\t{{value 1}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}\n'
+                f'\t\t\t\t{{actions\n'
+                f'\t\t\t\t\t{{"loop" {cc}\n'
+                f'\t\t\t\t\t\t{{"actor_to_waypoint"\n'
+                f'\t\t\t\t\t\t\t{{selector\n'
+                f'\t\t\t\t\t\t\t\t{{ignore_captured_by_user 0}}\n'
+                f'\t\t\t\t\t\t\t\t{{tag {ctag}}}\n'
+                f'\t\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t\t\t{{waypoint "7902"}}\n'
+                f'\t\t\t\t\t\t\t{{clone}}\n'
+                f'\t\t\t\t\t\t\t{{approach teleport}}\n'
+                f'\t\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"spawn"\n'
+                f'\t\t\t\t\t\t{{entity "{ent}"}}\n'
+                f'\t\t\t\t\t\t{{waypoint "7900"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"call"\n'
+                f'\t\t\t\t\t\t{{function "tankgetsfilled"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"event"\n'
+                f'\t\t\t\t\t\t{{event "cheatmod/spawn/mace/{idx}"}}\n'
+                f'\t\t\t\t\t\t{{mode reset}}\n'
+                f'\t\t\t\t\t\t{{delay 0}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t\t{{"trigger"\n'
+                f'\t\t\t\t\t\t{{name "{tname}"}}\n'
+                f'\t\t\t\t\t}}\n'
+                f'\t\t\t\t}}\n'
+                f'\t\t\t}}'
+            )
+    return "\n".join(trigs)
+
+
+def build_mace_infantry_addon():
+    """Generate optional 3-file companion mod for Japanese single infantry, squads, and authentic crews with MACE."""
+    addon_dir = os.path.join(os.path.dirname(MOD), "mace_infantry_addon")
+    cheats_dir = os.path.join(addon_dir, "resource", "cheats")
+    os.makedirs(cheats_dir, exist_ok=True)
+
+    mod_info = """{mod
+\t{name "CheatsMod 2.6 - MACE Japan Infantry Addon"}
+\t{tags "Mod"}
+\t{desc "Optional companion addon for CheatsMod 2.6 Reworked + MACE. Activate AFTER CheatsMod to unlock authentic Japanese single infantry, squads, and tank/artillery crews."}
+\t{minGameVersion "1.069.0"}
+\t{maxGameVersion "any"}
+}
+"""
+    with open(os.path.join(addon_dir, "mod.info"), "w", encoding="utf-8", newline="\r\n") as f:
+        f.write(mod_info)
+
+    humans = []
+    tags = []
+    idx = 0
+
+    def add_jpn_human(hx, mid, breed, tag_list):
+        nonlocal idx
+        px = 10 + (idx % 12) * 10
+        py = 180 + (idx // 12) * 10
+        idx += 1
+        humans.append(
+            f'\t{{Human "{breed}" {hx}\n'
+            f'\t\t{{Position {px} {py}}}\n'
+            f'\t\t{{Volume "ram"\n'
+            f'\t\t\t{{able {{visible 0}}{{bullet 0}}{{throwing 0}}{{obstacle 0}}{{contact 0}}{{contact_ground 0}}{{blast 0}}{{select 0}}{{touch 0}}{{blockcamera 0}}}}\n'
+            f'\t\t\t{{disabled}}\n'
+            f'\t\t}}\n'
+            f'\t\t{{Player 0}}\n'
+            f'\t\t{{MID {mid}}}\n'
+            f'\t\t{{FsmState "stand_noaim"}}\n'
+            f'\t}}'
+        )
+        t_str = " ".join(f'"{tg}"' for tg in tag_list)
+        tags.append(f'\t{{Tags {t_str} {hx}}}')
+
+    hx_num = 0xF950
+    mid_num = 9201
+    for _cid, tfac, _bfac, entries in roster_data.JPN_SINGLE_UNIT_ROSTER:
+        for slot, _lbl, br, _ic, _h in entries:
+            add_jpn_human(f"0x{hx_num:04x}", mid_num, br, ["cheat_delete", "hidden", "cheat_infantry_spawn", f"cheat_single-{tfac}{slot}"])
+            hx_num += 1
+            mid_num += 1
+
+    for hx, mid, br, ctag in roster_data.JPN_CREW_TEMPLATES:
+        add_jpn_human(hx, mid, br, [ctag, "cheat_delete", "hidden"])
+
+    for hx, mid, br, rtag in roster_data.JPN_SQUAD_TEMPLATES:
+        add_jpn_human(hx, mid, br, ["hidden", "cheat_delete", "cheat_infantry_spawn", "cheat_infantry_jpn", rtag])
+
+    with open(os.path.join(cheats_dir, "mace_humans.mi"), "w", encoding="utf-8", newline="\r\n") as f:
+        f.write("\n".join(humans) + "\n")
+    with open(os.path.join(cheats_dir, "mace_human_tags.mi"), "w", encoding="utf-8", newline="\r\n") as f:
+        f.write("\n".join(tags) + "\n")
+    print(f"Generated optional MACE Japan Infantry Addon ({idx} human templates) at {addon_dir}.")
+
+
 def patch_mi_content(raw_txt, label, is_dcg=False):
     txt = raw_txt.replace("\r\n", "\n")
 
@@ -2203,16 +2880,18 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         '\t{Tags "engine_count_2" "hidden" "cheat_air2" "cheat_airstate" "cheat_air_pl" "cheat_infantry_spawn" "cheat_delete" "move_fast" 0xc00b}',
     )
 
-    # 0c. Inject 71 clean {Human} & {Tags} templates (0xf901..0xf947, MIDs 9101..9171) idempotently
+    # 0c. Inject 71 clean {Human} & {Tags} templates (0xf901..0xf947, MIDs 9101..9171) + optional MACE include hooks idempotently
     txt = re.sub(r'\t\{Human "[^"]+" 0xf9[0-9a-f]{2}\n.*?\n\t\}\n', '', txt, flags=re.S)
     txt = re.sub(r'\t\{Tags [^\n]* 0xf9[0-9a-f]{2}\}\n', '', txt)
+    txt = txt.replace('\t(include "/cheats/mace_humans.mi")\n', '')
+    txt = txt.replace('\t(include "/cheats/mace_human_tags.mi")\n', '')
     inj_humans, inj_tags = build_injected_human_blocks()
     link_anchor = '\t{Link '
     assert link_anchor in txt, f"Missing {{Link anchor in {label}"
-    txt = txt.replace(link_anchor, inj_humans + link_anchor, 1)
+    txt = txt.replace(link_anchor, inj_humans + '\t(include "/cheats/mace_humans.mi")\n' + link_anchor, 1)
     rus8_tag_anchor = '\t{Tags "cheat_delete" "hidden" "cheat_infantry_spawn" "cheat_infantry-rus8" 0xd400}\n'
     assert rus8_tag_anchor in txt, f"Missing 0xd400 tag anchor in {label}"
-    txt = txt.replace(rus8_tag_anchor, rus8_tag_anchor + inj_tags, 1)
+    txt = txt.replace(rus8_tag_anchor, rus8_tag_anchor + inj_tags + '\t(include "/cheats/mace_human_tags.mi")\n', 1)
 
     # 1. Strip all Chinese text from button labels
     cn_replacements = [
@@ -2227,9 +2906,14 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     for old, new in cn_replacements:
         txt = txt.replace(old, new)
 
-    # 2. Register new events & vars ("cheats/fast_miner", "cheats/conquest_win", "cheatmod/spawn/infa/9..10", "cheat_player_detected")
-    if '{"cheat_player_detected"}' not in txt:
-        txt = txt.replace('{"cheat_options-player"}', '{"cheat_options-player"}\n\t\t\t{"cheat_player_detected"}', 1)
+    # 2. Register new events & vars idempotently
+    for new_var in ('cheat_player_detected', 'cheat_mace_active', 'cheat_jpn_inf_active'):
+        txt = txt.replace(f'\t\t\t{{"{new_var}"}}\n', '')
+    txt = txt.replace(
+        '\t\t\t{"cheat_options-player"}\n',
+        '\t\t\t{"cheat_options-player"}\n\t\t\t{"cheat_player_detected"}\n\t\t\t{"cheat_mace_active"}\n\t\t\t{"cheat_jpn_inf_active"}\n',
+        1,
+    )
     if '{event "cheats/fast_miner"}' not in txt:
         txt = txt.replace('{event "cheat_delete"}', '{event "cheat_delete"}\n\t\t{event "cheats/fast_miner"}\n\t\t{event "cheats/conquest_win"}', 1)
     if '{event "cheatmod/spawn/infa/9"}' not in txt:
@@ -2238,9 +2922,18 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
             '{event "cheatmod/spawn/infa/8"}\n\t\t{event "cheatmod/spawn/infa/9"}\n\t\t{event "cheatmod/spawn/infa/10"}',
             1,
         )
+    for t_idx in range(18, 20):
+        txt = txt.replace(f'\t\t{{event "cheatmod/spawn/tank/{t_idx}"}}\n', '')
+    for m_idx in range(1, 16):
+        txt = txt.replace(f'\t\t{{event "cheatmod/spawn/mace/{m_idx}"}}\n', '')
+    mace_evs = "".join(f'\t\t{{event "cheatmod/spawn/tank/{t_idx}"}}\n' for t_idx in range(18, 20))
+    mace_evs += "".join(f'\t\t{{event "cheatmod/spawn/mace/{m_idx}"}}\n' for m_idx in range(1, 16))
+    t17_anchor = '\t\t{event "cheatmod/spawn/tank/17"}\n'
+    assert t17_anchor in txt, f"Missing cheatmod/spawn/tank/17 anchor in {label}"
+    txt = txt.replace(t17_anchor, t17_anchor + mace_evs, 1)
 
-    # 2b. Inject UK flag button, 50 faction Single-Unit buttons, and 67 UK vehicle/artillery buttons idempotently
-    txt = re.sub(r'\t\t\t\{"changecountry_brit"\n.*?\n\t\t\t\}\n', '', txt, flags=re.S)
+    # 2b. Inject UK & Japan flag buttons, 60 faction Single-Unit buttons, UK buttons, Japan buttons, and MACE Unique buttons idempotently
+    txt = re.sub(r'\t\t\t\{"changecountry_(?:brit|jpn)"\n.*?\n\t\t\t\}\n', '', txt, flags=re.S)
     jap_flag_m = re.search(r'(\t\t\t\{"changecountry_jap"\n.*?\n\t\t\t\}\n)', txt, re.S)
     assert jap_flag_m, f"Missing changecountry_jap flag button in {label}"
     brit_flag_btn = (
@@ -2256,17 +2949,31 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         '\t\t\t\t{eventEnd "cheat_country_set"}\n'
         '\t\t\t}\n'
     )
-    txt = txt[: jap_flag_m.end()] + brit_flag_btn + txt[jap_flag_m.end() :]
+    jpn_flag_btn = (
+        '\t\t\t{"changecountry_jpn"\n'
+        '\t\t\t\t{state hidden}\n'
+        '\t\t\t\t{text ""}\n'
+        '\t\t\t\t{image "whitesnoop/flags/jpn"}\n'
+        '\t\t\t\t{hint "Switch spawn roster to Imperial Japan (MACE)"}\n'
+        '\t\t\t\t{count -1}\n'
+        '\t\t\t\t{score 0}\n'
+        '\t\t\t\t{delay 0}\n'
+        '\t\t\t\t{eventStart "cheat_click"}\n'
+        '\t\t\t\t{eventEnd "cheat_country_set"}\n'
+        '\t\t\t}\n'
+    )
+    txt = txt[: jap_flag_m.end()] + brit_flag_btn + jpn_flag_btn + txt[jap_flag_m.end() :]
 
     txt = re.sub(r'\t\t\t\{"cheat_infantrysingle[^\"]*"\n.*?\n\t\t\t\}\n', '', txt, flags=re.S)
     squad1_anchor = '\t\t\t{"cheat_infantrysquad1"\n'
     assert squad1_anchor in txt, f"Missing cheat_infantrysquad1 anchor in {label}"
     txt = txt.replace(squad1_anchor, build_single_unit_buttons() + squad1_anchor, 1)
 
-    txt = re.sub(r'\t\t\t\{"cheat_brit_(?:tank|art)_[^\"]*"\n.*?\n\t\t\t\}\n', '', txt, flags=re.S)
+    txt = re.sub(r'\t\t\t\{"cheat_(?:brit|jpn)_(?:tank|art)_[^\"]*"\n.*?\n\t\t\t\}\n', '', txt, flags=re.S)
+    txt = re.sub(r'\t\t\t\{"cheat_mace_[^\"]*"\n.*?\n\t\t\t\}\n', '', txt, flags=re.S)
     jap_art8_m = re.search(r'(\t\t\t\{"cheat_jap_art8"\n.*?\n\t\t\t\}\n)', txt, re.S)
     assert jap_art8_m, f"Missing cheat_jap_art8 anchor in {label}"
-    txt = txt[: jap_art8_m.end()] + build_uk_unit_buttons() + txt[jap_art8_m.end() :]
+    txt = txt[: jap_art8_m.end()] + build_uk_unit_buttons() + build_jpn_and_mace_unit_buttons() + txt[jap_art8_m.end() :]
 
     # 3. Fix cheat_destroyarmor {count 0} -> {count -1} and add clean text
     txt = re.sub(
@@ -2460,28 +3167,31 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         txt = txt.replace(swapped_aim_show, correct_aim_show, 1)
     assert correct_aim_show in txt, f"Failed to verify normalized aimrange show block in {label}"
 
-    # 7. Initialize cheat_options-player$ = 0 and explicitly reset one-shot events in cheats/set/vars idempotently
+    # 7. Initialize cheat_options-player$, MACE detection vars, and reset one-shot events in cheats/set/vars idempotently
     vars_anchor = '\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_infammo$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
-    old_vars_init_blk = (
+    for vinit in ('cheat_options-player$', 'cheat_player_detected$', 'cheat_mace_active$', 'cheat_jpn_inf_active$'):
+        txt = txt.replace(f'\n\t\t\t\t\t{{"set_i"\n\t\t\t\t\t\t{{var "{vinit}"}}\n\t\t\t\t\t\t{{op "="}}\n\t\t\t\t\t\t{{value 0}}\n\t\t\t\t\t}}', '')
+    for ev_rst in ('cheats/addexp', 'cheats/conquest_win', 'cheat_repair', 'cheats/destroyarmor', 'cheats/fast_miner', 'cheat_money'):
+        txt = txt.replace(f'\n\t\t\t\t\t{{"event"\n\t\t\t\t\t\t{{event "{ev_rst}"}}\n\t\t\t\t\t\t{{mode reset}}\n\t\t\t\t\t\t{{delay 0}}\n\t\t\t\t\t}}', '')
+    vars_init_blk = (
         '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_options-player$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_player_detected$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
+        '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_mace_active$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
+        '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_jpn_inf_active$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/addexp"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/conquest_win"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheat_repair"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/destroyarmor"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/fast_miner"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
+        '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheat_money"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
     )
-    vars_init_blk = (
-        old_vars_init_blk
-        + '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheat_money"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
-    )
-    txt = txt.replace(vars_init_blk, "").replace(old_vars_init_blk, "")
     assert vars_anchor in txt, f"cheats/set/vars anchor not found in {label}"
     txt = txt.replace(vars_anchor, vars_anchor + vars_init_blk, 1)
 
-    # 8. Replace broken triggers idempotently + add auto_detect_player + conquest_win + fast_miner + money + expanded Single Units + UK faction
+    # 8. Replace broken triggers idempotently + add auto_detect_player + detect_mace + conquest_win + fast_miner + money + Single Units + UK + Japan + MACE Uniques
     strip_hdrs = [
         '{"cheats/auto_detect_player"',
+        '{"cheats/detect_mace"',
         '{"cheats/active/repair"',
         '{"cheats/active/conquest_win"',
         '{"cheats/units/fast_miner"',
@@ -2490,8 +3200,11 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         '{"cheat_menu/tanks/hide/brit"',
         '{"cheat_menu/art/brit"',
         '{"cheat_menu/art/hide/brit"',
+        '{"cheat_menu/tanks/hide/jpn"',
+        '{"cheat_menu/art/jpn"',
+        '{"cheat_menu/art/hide/jpn"',
     ]
-    for _cid, _tf, _bf, _es in roster_data.SINGLE_UNIT_ROSTER:
+    for _cid, _tf, _bf, _es in roster_data.SINGLE_UNIT_ROSTER + roster_data.JPN_SINGLE_UNIT_ROSTER:
         strip_hdrs.append(f'{{"cheat_menu/show/infantry/4:single_{_bf}"')
         strip_hdrs.append(f'{{"cheat_menu/hide/infantry/4:single_{_bf}"')
     for _s in range(1, 11):
@@ -2502,6 +3215,18 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         for _idx, _ent, _lbl, _cc in _es:
             tname = f"cheats/art/brit/{_idx}" if _kind == "art" else f"cheats/tanks/brit/{_pref}/{_idx}"
             strip_hdrs.append(f'{{"{tname}"')
+    for _mval, _pref, _kind, _jpn_ctag, _fb_ctag, _es in roster_data.JPN_VEHICLE_CATEGORIES:
+        if _kind == "tank":
+            strip_hdrs.append(f'{{"cheat_menu/tanks/jpn/{_pref}"')
+        for _idx, _ent, _ic, _lbl, _cc in _es:
+            tname = f"cheats/art/jpn/{_idx}" if _kind == "art" else f"cheats/tanks/jpn/{_pref}/{_idx}"
+            strip_hdrs.append(f'{{"{tname}"')
+    for _cid, _fk, _mval, _pref, _kind, _ctag, _es in roster_data.MACE_UNIQUE_CATEGORIES:
+        strip_hdrs.append(f'{{"cheat_menu/mace/{_fk}/{"art" if _kind == "art" else _pref}"')
+        strip_hdrs.append(f'{{"cheat_menu/mace/hide/{_fk}/{"art" if _kind == "art" else "tank"}"')
+        for _idx, _ent, _ic, _lbl, _cc in _es:
+            tname = f"cheats/mace/{_fk}/art/{_idx}" if _kind == "art" else f"cheats/mace/{_fk}/{_pref}/{_idx}"
+            strip_hdrs.append(f'{{"{tname}"')
     for dup_hdr in strip_hdrs:
         txt, _ = replace_trigger_block(txt, dup_hdr, "")
 
@@ -2509,6 +3234,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         txt,
         '{"cheats/active/addexp"',
         make_auto_detect_player_trigger(is_dcg=is_dcg)
+        + "\n"
+        + make_detect_mace_trigger()
         + "\n"
         + make_addexp_trigger()
         + "\n"
@@ -2522,7 +3249,11 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         + "\n"
         + make_single_infantry_spawn_triggers()
         + "\n"
-        + make_uk_menu_and_spawn_triggers(),
+        + make_uk_menu_and_spawn_triggers()
+        + "\n"
+        + make_jpn_menu_and_spawn_triggers()
+        + "\n"
+        + make_mace_unique_menu_and_spawn_triggers(),
     )
     txt, ok_mon = replace_trigger_block(txt, '{"cheats/money"', make_money_trigger())
     assert ok_mon, f"cheats/money replace failed in {label}"
@@ -2617,6 +3348,53 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         )
         assert fn_blk_fixed.count("{tag cheat_infantry_spawn}") >= 8, f"Expected >=8 cheat_infantry_spawn in {fn_hdr.strip()}"
         txt = txt[:fn_start] + fn_blk_fixed + txt[fn_end:]
+
+    # Fix tankgetsfilled: add cheat_brit_crew, cheat_brit_artm, cheat_jpn_crew, cheat_jpn_artm -> cheat_crew conversion idempotently
+    tgf_start = txt.find('\t\t\t{"tankgetsfilled"')
+    assert tgf_start != -1, f"Missing tankgetsfilled in {label}"
+    tgf_d, tgf_end = 0, tgf_start
+    for t_i in range(tgf_start, len(txt)):
+        if txt[t_i] == "{":
+            tgf_d += 1
+        elif txt[t_i] == "}":
+            tgf_d -= 1
+            if tgf_d == 0:
+                tgf_end = t_i + 1
+                break
+    tgf_blk = txt[tgf_start:tgf_end]
+
+    def make_crew_conv_block(tag_name):
+        return (
+            f'\n\t\t\t\t{{"entity_state"\n'
+            f'\t\t\t\t\t{{selector\n'
+            f'\t\t\t\t\t\t{{source advanced}}\n'
+            f'\t\t\t\t\t\t{{group\n'
+            f'\t\t\t\t\t\t\t{{select\n'
+            f'\t\t\t\t\t\t\t\t{{zone\n'
+            f'\t\t\t\t\t\t\t\t\t{{zone "infantryzone"}}\n'
+            f'\t\t\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t\t\t{{include\n'
+            f'\t\t\t\t\t\t\t\t{{tag\n'
+            f'\t\t\t\t\t\t\t\t\t{{tag {tag_name}}}\n'
+            f'\t\t\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t}}\n'
+            f'\t\t\t\t\t{{tag_add cheat_crew}}\n'
+            f'\t\t\t\t\t{{tag_remove {tag_name}}}\n'
+            f'\t\t\t\t}}'
+        )
+
+    for extra_ctag in ("cheat_brit_crew", "cheat_brit_artm", "cheat_jpn_crew", "cheat_jpn_artm"):
+        tgf_blk = tgf_blk.replace(make_crew_conv_block(extra_ctag), "")
+    rus_crew_anchor = make_crew_conv_block("cheat_rus_crew").lstrip("\n")
+    assert rus_crew_anchor in tgf_blk, f"Missing cheat_rus_crew anchor in tankgetsfilled of {label}"
+    added_crew_blks = "".join(
+        make_crew_conv_block(tg) for tg in ("cheat_brit_crew", "cheat_brit_artm", "cheat_jpn_crew", "cheat_jpn_artm")
+    )
+    tgf_blk = tgf_blk.replace(rus_crew_anchor, rus_crew_anchor + added_crew_blks, 1)
+    txt = txt[:tgf_start] + tgf_blk + txt[tgf_end:]
 
     # 9. Upgrade cheats/units/mine and cheats/units/mine_ap to spawn 8 armed mines per click
     # Fix waypoint buttons to use eventEnd (fires AFTER placing waypoint 7901 on the ground!)
@@ -2972,18 +3750,33 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     declared_wps = [int(w) for w in re.findall(r'\{"(\d+)"', txt[wp_pos:wp_end])]
     assert declared_wps and all(0 <= w < 8192 for w in declared_wps), f"Out-of-bounds waypoint in {label}: {declared_wps}"
 
-    # Verify expanded 50 Single Units + full UK faction additions & bugfixes
+    # Verify expanded Single Units + UK + Imperial Japan + MACE Unique vehicles + vanilla safety
     for cid, tfac, bfac, entries in roster_data.SINGLE_UNIT_ROSTER:
         for slot, lbl, br, ic, h in entries:
             assert f'"cheat_single-{tfac}{slot}"' in txt, f"Missing single unit tag cheat_single-{tfac}{slot} in {label}"
             btn_name = f"cheat_infantrysingle_{bfac}_{slot:02d}"
             assert f'{{"{btn_name}"' in txt, f"Missing single unit button {btn_name} in {label}"
-    assert '{"changecountry_brit"' in txt, f"Missing changecountry_brit button in {label}"
+    for cid, tfac, bfac, entries in roster_data.JPN_SINGLE_UNIT_ROSTER:
+        for slot, lbl, br, ic, h in entries:
+            btn_name = f"cheat_infantrysingle_{bfac}_{slot:02d}"
+            assert f'{{"{btn_name}"' in txt, f"Missing Japan single unit button {btn_name} in {label}"
+    assert '{"changecountry_brit"' in txt and '{"changecountry_jpn"' in txt, f"Missing flag button in {label}"
     assert '"cheat_brit_crew"' in txt and '"cheat_brit_artm"' in txt and '"cheat_infantry_brit"' in txt
+    assert '{tag cheat_jpn_crew}' in txt and '{tag cheat_jpn_artm}' in txt
+    assert '(include "/cheats/mace_humans.mi")' in txt and '(include "/cheats/mace_human_tags.mi")' in txt
+    assert '{Human "mp/jap/' not in txt, f"Base {label} must not embed MACE mp/jap/ humans directly!"
     for mval, pref, kind, ctag, entries in roster_data.UK_VEHICLE_CATEGORIES:
         for idx, ent, lbl, cc in entries:
             bname = f"cheat_brit_art_{idx:02d}" if kind == "art" else f"cheat_brit_tank_{pref}_{idx:02d}"
             assert f'{{"{bname}"' in txt, f"Missing UK button {bname} in {label}"
+    for mval, pref, kind, jpn_ctag, fb_ctag, entries in roster_data.JPN_VEHICLE_CATEGORIES:
+        for idx, ent, ic, lbl, cc in entries:
+            bname = f"cheat_jpn_art_{idx:02d}" if kind == "art" else f"cheat_jpn_tank_{pref}_{idx:02d}"
+            assert f'{{"{bname}"' in txt, f"Missing Japan button {bname} in {label}"
+    for cid, fk, mval, pref, kind, ctag, entries in roster_data.MACE_UNIQUE_CATEGORIES:
+        for idx, ent, ic, lbl, cc in entries:
+            bname = f"cheat_mace_{fk}_art_{idx:02d}" if kind == "art" else f"cheat_mace_{fk}_tank_{pref}_{idx:02d}"
+            assert f'{{"{bname}"' in txt, f"Missing MACE button {bname} in {label}"
     assert '"cheat_deletet"' not in txt, f"Typo cheat_deletet still present in {label}"
     assert '0xf006' in txt and '0xa00b' in txt
 
@@ -3182,6 +3975,7 @@ if __name__ == "__main__":
     rewrite_supply_and_entities()
     generate_custom_button_icons()
     rewrite_modtanks_entity_mi()
+    build_mace_infantry_addon()
     rewrite_cheatsmod_pak()
     rebuild_map_paks()
     print("ALL REWORK STEPS COMPLETED!")

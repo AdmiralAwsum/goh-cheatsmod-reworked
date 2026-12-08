@@ -6,8 +6,9 @@ See [CHANGELOG.md](./CHANGELOG.md) for the full list of fixes and changes.
 
 ## Install
 
-1. Copy the `mod/` folder into your game's `mods/` directory and rename it (for example, `Call to Arms - Gates of Hell\mods\cheatsmod_26_1069_fix`).
-2. In the in-game **Mods** menu, disable the original Steam Workshop `CheatsMod 2.6` and activate **CheatsMod 2.6 (1.069 + Conquest Fix)** **last** in your load order.
+1. Copy `mod/` into your game's `mods/` directory (for example, `Call to Arms - Gates of Hell\mods\cheatsmod_26_1069_fix`).
+2. *(Optional, for MACE users wanting Japanese infantry/squads/crews)* Also copy `mace_infantry_addon/` into `mods\cheatsmod_mace_infantry` and activate **CheatsMod 2.6 - MACE Japan Infantry Addon** **after** `CheatsMod 2.6` (with **MACE** enabled). Without this addon, CheatsMod still spawns all `75` Japanese vehicles/artillery (crewed via fallback) and all `88` all-faction MACE unique vehicles when MACE is active, and runs 100% safely in Vanilla without MACE!
+3. In the in-game **Mods** menu, disable the original Steam Workshop `CheatsMod 2.6` and activate **CheatsMod 2.6 (1.069 + Conquest Fix)** after **MACE**.
 
 ### Recommended Load Order (with MACE)
 
@@ -17,10 +18,10 @@ See [CHANGELOG.md](./CHANGELOG.md) for the full list of fixes and changes.
 4. `Everything Stays - MACE`
 5. `BM Mod + Everything Stays - MACE Compat` *(optional merged `entitymanager.set`)*
 6. `01 WAVE`
-7. `Gates of Hell: Ostfront - Realism Sound Pack - by OSCARMIKE`
-8. `Increased call-in stages and instant deployment for conquest`
-9. `Mount Everything`
-10. `CheatsMod 2.6 (1.069 + Conquest Fix)` *(keep last)*
+7. `Wobble's Sounds` *(or your preferred sound mod)*
+8. `Mount Everything`
+9. `CheatsMod 2.6 (1.069 + Conquest Fix)`
+10. `CheatsMod 2.6 - MACE Japan Infantry Addon` *(optional, requires MACE)*
 
 ## Features & Fixes
 

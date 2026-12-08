@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6 Reworked — Japan, UK & MACE Integration
+
+* **Imperial Japan Faction & All-Faction MACE Unique Vehicles (MACE-Safe):**
+  * Added **Imperial Japan** (`slot 7`, Rising Sun flag icon) with `75` vehicles & artillery (`16` BTR/Trucks, `11` Light Tanks, `19` Medium Tanks, `9` Heavy Tanks including Ro-Go / Chi-Se / Ho-Ri / O-I, and `20` Artillery/AA/AT guns including `320mm Type 98` & `45cm` Rockets).
+  * Added `88` unique **MACE** vehicles & artillery across **Germany, USA, Finland, USSR, UK, and Other/Special (France & Sweden)** (Maus, E-100, Wanze, T29/T30/T34/T95, Little David, IS-3/IS-4M/IS-6/IS-7/T-42, Char 2C, ARL-44, SAV m/43, etc.).
+  * **100% Vanilla/Non-MACE Safe:** Added a runtime `cheatsmod_mace_probe` check (`type_21_rocket_booster_stat`) so Japan & `[MACE]` menus remain hidden when MACE is not loaded, and base `mod/` includes zero MACE-only `{Human}` templates.
+  * Added optional `mace_infantry_addon/` (`cheatsmod_mace_infantry`) unlocking `10` Japanese single infantry roles, `8` Japanese squads, and authentic Japanese tank/artillery crews (`cheat_jpn_crew` / `cheat_jpn_artm`); without the addon, Japanese vehicles cleanly fall back to `cheat_german_crew` / `cheat_german_artm`.
+* **UK / Commonwealth Faction & Menu Fixes:**
+  * Added UK/Commonwealth faction (`67` vehicles/artillery + `10` single infantry + `8` squads) and fixed `tankgetsfilled` missing `cheat_brit_crew`, `cheat_brit_artm`, `cheat_jpn_crew`, and `cheat_jpn_artm` crew conversions.
+  * Fixed Single Units (`10` roles per faction), pinned `Back` (`cheat_return`) to the top of submenus, and fixed misidentified vehicle/squad labels.
+
 ## 2.6 Reworked (v1.069.0)
 
 * **UI & Map Update (v1.069.0):**

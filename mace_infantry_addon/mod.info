@@ -1,0 +1,7 @@
+{mod
+	{name "CheatsMod 2.6 - MACE Japan Infantry Addon"}
+	{tags "Mod"}
+	{desc "Optional companion addon for CheatsMod 2.6 Reworked + MACE. Activate AFTER CheatsMod to unlock authentic Japanese single infantry, squads, and tank/artillery crews."}
+	{minGameVersion "1.069.0"}
+	{maxGameVersion "any"}
+}
