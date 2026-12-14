@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.6 Reworked — OP Armory Chest (All-Faction Weapons, Gear & Ammo)
+
+* **New Support Menu Option — `Armory Chest` (`cheat_armory` → `armory_cheatsmod`):**
+  * Added a dedicated **Armory Chest** button right above **Ammo Box** in the **Support** menu (icon: `inf_crate_usa`), spawning a standalone equipment chest with **no auto-resupply aura** so you can freely drop or swap a soldier's existing rifle, clips, and grenades without an ammo aura immediately refilling their pockets.
+  * Sized at `{Size 36 22}` (`{weight 10000000}`) with **103 stacked slots** (`21/22` rows packed, `90` free cells for swapping old gear), **99×** of every weapon, launcher, Panzerfaust, armor, flamethrower, flare gun, grenade, satchel, and tool, plus high-capacity dedicated ammo stacks (`500`–`9,999` rounds, `200` rockets, `9,900` flamethrower fuel, `99` artillery flares) for every firearm in the chest:
+    * **AT Launchers & Rifles (All 5 Factions):** `panzershreck_54`, `panzerfaust_100`, `bazooka_m9a1` (HEAT-B + WP), `recoilless_m18` (57mm Recoilless Rifle + HEAT/HE), `piat` (HEAT-A), `ptrs`, `boys_mk1` (AP2), `pzb_39`.
+    * **Assault Rifles & Elite Full-Auto:** `stg44_scope`, `stg44`, `fg42_scope`, `avt40`, `ppsh41_drum`, `bar_bipod`, `thompson_m1928a1_50`, `m1_carbine`, `suomi_m31_sjr_drum`, `lanchester_mk1_2`, `sten_mk6` (suppressed), `de_lisle_carbine` (suppressed).
+    * **Portable Machine Guns:** `mg42_belt` (AP belts), `browning_m19a6`, `dt_bipod`, `dp_bipod`, `bren_mk2_drum`, `m26`.
+    * **Snipers & Semi-Autos:** `g43_scope` (`rifle_ger gewehr` 10-rd mags), `svt40`, `mosin_scope`, `mosin_m27_scope`, `m1903a4` (AP clips), `enfield_no4_mk1t`.
+    * **OP Special Gear:** `sn40_body_armor` (wearable steel breastplate), `fmw_41_flame_thrower` / `roks_3_flame_thrower` / `m2_flame_thrower` + `9,900` fuel, `flaregun_anm8` with `99`× **240mm** & `99`× **203mm VT Airburst** off-map artillery call-in flares, and silenced `welrod` pistol.
+    * **Heavy Demolition & Grenades:** `geballteladung_3kg`, `satchel_charge_usa`, `satchel_charge_rus`, `dynamite_ger_x7`, `hafthohlladung`, `m24_geballteladung`, `rpg43`, `no82` Gammon, `m32_satchel` Kasapanos, WP (`m15_wp`), smokes (`nbk39`, `anm8_smoke`, `rdg1_smoke`), and frags (`m24_splinter`, `mk2`, `f1`).
+    * **Pioneer, Medic, Recon & Instant Mines:** `repair_kit`, `morphine` (revive), all-faction bandages, `mine_detector`, `wirecutters`, `binocular`, `shovel_ger`, `sandbag_vehicle` (tank sandbag armor kit), `tent_kit` (medic tent), plus CheatsMod's `0.1s` instant-plant AT/AP mines (`m1a1_cheat`, `s_cheat`).
+  * Automatically assigned to the active player slot (`cheat_options-player$`) and tagged `cheat_delete` so **Clear Cheated** removes spawned chests cleanly.
+  * 100% vanilla-asset based — works identically in Vanilla, all DLCs, and MACE with zero crashes.
+* **Dedicated Pure Resupply Crates Preserved:**
+  * Kept **Support → Ammo Box** (`ammo_cheatsmod`), **Support → Paradrop Ammo** (`paradrop_ammo_ger`), and **Cheats → Infinite Ammo** (`ammo_cheatsmod_global`) as clean, dedicated FPS-friendly resupply crates separate from the Armory Chest.
+* **Native Tooltips & Localization (`desc_cheatsmod.pot`):**
+  * Added English entity & item hover tooltips for `armory_cheatsmod`, `ammo_cheatsmod`, `ammo_cheatsmod_global`, and the `0.1s` instant AT/AP cheat mines (`m1a1_cheat`, `s_cheat`), and updated the **Support** menu tooltip.
+
 ## 2.6 Reworked — Japan, UK & MACE Integration
 
 * **Imperial Japan Faction & All-Faction MACE Unique Vehicles (MACE-Safe):**

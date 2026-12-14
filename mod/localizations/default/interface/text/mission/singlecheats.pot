@@ -181,7 +181,7 @@ Current Player: <e(shadow)><c(f2c200)>3</c></e>"}
 	{"Mk.VII Churchill" "Mk.VII Churchill"}
 	{"Achilles 1C" "Achilles 1C"}
 	{"Katyusha" "Katyusha"}
-	{"Support" "Ammo Boxes, Fast Mine Engineer, AT/AP Mines, Artillery, Mortar & Cleanup"}
+	{"Support" "Ammo Boxes, Armory Chest, Fast Mine Engineer, AT/AP Mines, Artillery, Mortar & Cleanup"}
 	{"Previous menu" "Previous menu"}
 	{"Fast Miner" "Fast Mine Engineer"}
 	{"Fast Miner hint" "Click on ground to spawn Engineer with 40 AT + 40 AP instant (0.1s) mines. Hold Shift to queue!"}

@@ -55,7 +55,7 @@ def rewrite_localization():
         "Lay a mine field": "Click on the ground to drop 8 armed Anti-Tank mines",
         "Fast Miner": "Fast Mine Engineer",
         "Fast Miner hint": "Click on ground to spawn Engineer with 40 AT + 40 AP instant (0.1s) mines. Hold Shift to queue!",
-        "Support": "Ammo Boxes, Fast Mine Engineer, AT/AP Mines, Artillery, Mortar & Cleanup",
+        "Support": "Ammo Boxes, Armory Chest, Fast Mine Engineer, AT/AP Mines, Artillery, Mortar & Cleanup",
         "Cheats below effects enemy": "Cheats below target enemy units on the map",
         "Destroy enemy armor": "Break gun, turret, engine & tracks on all enemy vehicles",
     }
@@ -112,7 +112,54 @@ def rewrite_localization():
     assert not re.search(r"[\u4e00-\u9fff]", result), "Chinese still found in singlecheats.pot!"
     with open(pot_path, "w", encoding="utf-8", newline="") as f:
         f.write(result)
-    print("Rewrote singlecheats.pot in pure English.")
+
+    # Clean native tooltips for CheatsMod supply chests and 0.1s instant cheat mines
+    desc_dir = os.path.join(MOD, "localizations", "default", "interface", "text", "desc")
+    os.makedirs(desc_dir, exist_ok=True)
+    desc_pot = """#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CheatsMod 2.6 Reworked\\n"
+"Language: en\\n"
+"MIME-Version: 1.0\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+
+msgctxt "desc/entity/ammo_cheatsmod"
+msgid "CheatsMod Ammo Crate"
+msgstr ""
+
+msgctxt "info/special/ammo_cheatsmod"
+msgid "<c(c3baae)>Unlimited Supply</c>"
+msgstr ""
+
+msgctxt "desc/entity/ammo_cheatsmod_global"
+msgid "CheatsMod Global Ammo Crate"
+msgstr ""
+
+msgctxt "info/special/ammo_cheatsmod_global"
+msgid "<c(c3baae)>500m Unlimited Supply</c>"
+msgstr ""
+
+msgctxt "desc/entity/armory_cheatsmod"
+msgid "OP Armory & Equipment Chest"
+msgstr ""
+
+msgctxt "info/special/armory_cheatsmod"
+msgid "<c(c3baae)>99x Weapons & Ammo (No Auto-Resupply)</c>"
+msgstr ""
+
+msgctxt "desc/stuff/m1a1_cheat mine"
+msgid "Anti-Tank M1A1 Mine (0.1s Instant)"
+msgstr ""
+
+msgctxt "desc/stuff/s_cheat mine"
+msgid "Anti-Personnel S-Mine (0.1s Instant)"
+msgstr ""
+"""
+    with open(os.path.join(desc_dir, "desc_cheatsmod.pot"), "w", encoding="utf-8", newline="\r\n") as f:
+        f.write(desc_pot)
+    print("Rewrote singlecheats.pot and desc_cheatsmod.pot in pure English.")
 
 
 def rewrite_supply_and_entities():
@@ -198,6 +245,142 @@ def rewrite_supply_and_entities():
 \t}
 }
 """
+    armory_box_block = """\t{extender "inventory"
+\t\t{box
+\t\t\t{Size 36 22}
+\t\t\t{weight 10000000}
+
+\t\t\t;// 1. Anti-Tank Launchers & AT Rifles + Ammo (All 5 Factions)
+\t\t\t{item "panzershreck_54 weapon" 99 filled}
+\t\t\t{item "panzershreck ammo" 200}
+\t\t\t{item "panzerfaust_100 weapon" 99 filled}
+\t\t\t{item "bazooka_m9a1" 99 filling "bazooka ammo heatb" 1}
+\t\t\t{item "bazooka ammo heatb" 200}
+\t\t\t{item "bazooka ammo wp" 99}
+\t\t\t{item "recoilless_m18" 99 filling "recoilless ammo heat" 1}
+\t\t\t{item "recoilless ammo heat" 200}
+\t\t\t{item "recoilless ammo he" 99}
+\t\t\t{item "piat" 99 filling "piat_bomb ammo heata" 1}
+\t\t\t{item "piat_bomb ammo heata" 200}
+\t\t\t{item "ptrs" 99 filled}
+\t\t\t{item "atrifle_rus ammo" 500}
+\t\t\t{item "boys_mk1" 99 filling "atrifle_eng ap2 ammo" 5}
+\t\t\t{item "atrifle_eng ap2 ammo" 500}
+\t\t\t{item "pzb_39" 99 filled}
+\t\t\t{item "atrifle_ger ammo" 500}
+
+\t\t\t;// 2. Assault Rifles & Elite Full-Auto + Ammo (All 5 Factions)
+\t\t\t{item "stg44_scope" 99 filled}
+\t\t\t{item "stg44" 99 filled}
+\t\t\t{item "stg44 ammo" 5000}
+\t\t\t{item "fg42_scope" 99 filled}
+\t\t\t{item "fg42 ammo" 5000}
+\t\t\t{item "avt40" 99 filled}
+\t\t\t{item "rifle_rus svt ammo" 3000}
+\t\t\t{item "ppsh41_drum" 99 filled}
+\t\t\t{item "ppsh_drum ammo" 5000}
+\t\t\t{item "bar_bipod" 99 filled}
+\t\t\t{item "bar_mag ammo" 3000}
+\t\t\t{item "thompson_m1928a1_50" 99 filled}
+\t\t\t{item "thompson_mag drum ammo" 5000}
+\t\t\t{item "m1_carbine" 99 filled}
+\t\t\t{item "m1_carbine_mag ammo" 3000}
+\t\t\t{item "suomi_m31_sjr_drum" 99 filled}
+\t\t\t{item "suomi_drum ammo" 5000}
+\t\t\t{item "lanchester_mk1_2" 99 filled}
+\t\t\t{item "lanchester_mag eng_smg ammo" 5000}
+\t\t\t{item "sten_mk6" 99 filled}
+\t\t\t{item "sten_mag eng_smg ammo" 3000}
+\t\t\t{item "de_lisle_carbine" 99 filled}
+\t\t\t{item "de_lisle_carbine_mag ammo" 1000}
+
+\t\t\t;// 3. Portable Machine Guns + Ammo (All 5 Factions)
+\t\t\t{item "mg42_belt" 99 filling "ammo mgun_ger belt ap" 100}
+\t\t\t{item "ammo mgun_ger belt ap" 9999}
+\t\t\t{item "browning_m19a6" 99 filled}
+\t\t\t{item "ammo mgun_usa belt" 9999}
+\t\t\t{item "dt_bipod" 99 filled}
+\t\t\t{item "mgun_rus dt ammo" 5000}
+\t\t\t{item "dp_bipod" 99 filled}
+\t\t\t{item "mgun_rus dp ammo" 5000}
+\t\t\t{item "bren_mk2_drum" 99 filled}
+\t\t\t{item "ammo bren_drum_mag" 5000}
+\t\t\t{item "m26" 99 filled}
+\t\t\t{item "m26 ammo" 3000}
+
+\t\t\t;// 4. Semi-Auto & Elite Sniper Rifles + Ammo (All 5 Factions)
+\t\t\t{item "g43_scope" 99 filled}
+\t\t\t{item "rifle_ger gewehr ammo" 2000}
+\t\t\t{item "svt40" 99 filled}
+\t\t\t{item "mosin_scope" 99 filled}
+\t\t\t{item "mosin_m27_scope" 99 filled}
+\t\t\t{item "rifle_rus clip ammo" 2000}
+\t\t\t{item "m1903a4" 99 filling "rifle_usa clip ap ammo" 5}
+\t\t\t{item "rifle_usa clip ap ammo" 2000}
+\t\t\t{item "enfield_no4_mk1t" 99 filled}
+\t\t\t{item "rifle_eng clip ammo" 2000}
+
+\t\t\t;// 5. OP Special Gear (Body Armor, Flamethrowers + Fuel, Off-Map Artillery Flares, Silenced Pistol + Ammo)
+\t\t\t{item "sn40_body_armor" 99}
+\t\t\t{item "fmw_41_flame_thrower" 99 filled}
+\t\t\t{item "roks_3_flame_thrower" 99 filled}
+\t\t\t{item "m2_flame_thrower" 99 filled}
+\t\t\t{item "ammo flame_thrower" 9900}
+\t\t\t{item "flaregun_anm8" 99 filling "flare_usa artillery_240" 1}
+\t\t\t{item "flare_usa artillery_240" 99}
+\t\t\t{item "flare_usa artillery_203_vt" 99}
+\t\t\t{item "welrod" 99 filled}
+\t\t\t{item "7_65mm_pistol ammo" 1000}
+
+\t\t\t;// 6. Heavy Charges, AT Grenades, WP, Smokes & Frags (All 99x)
+\t\t\t{item "geballteladung_3kg" 99}
+\t\t\t{item "satchel_charge_usa" 99}
+\t\t\t{item "satchel_charge_rus" 99}
+\t\t\t{item "dynamite_ger_x7" 99}
+\t\t\t{item "hafthohlladung grenade" 99}
+\t\t\t{item "m24_geballteladung grenade" 99}
+\t\t\t{item "rpg43 grenade" 99}
+\t\t\t{item "no82 grenade" 99}
+\t\t\t{item "m32_satchel grenade" 99}
+\t\t\t{item "m15_wp grenade" 99}
+\t\t\t{item "nbk39 grenade" 99}
+\t\t\t{item "anm8_smoke grenade" 99}
+\t\t\t{item "rdg1_smoke grenade" 99}
+\t\t\t{item "m24_splinter grenade" 99}
+\t\t\t{item "mk2 grenade" 99}
+\t\t\t{item "f1 grenade" 99}
+
+\t\t\t;// 7. Pioneer, Medical, Recon, Tank Sandbags, Medic Tent & Instant 0.1s Cheat Mines (All 99x)
+\t\t\t{item "repair_kit" 99}
+\t\t\t{item "morphine" 99}
+\t\t\t{item "bandage_ger" 99}
+\t\t\t{item "bandage_usa" 99}
+\t\t\t{item "bandage_rus" 99}
+\t\t\t{item "bandage_eng" 99}
+\t\t\t{item "bandage_fin" 99}
+\t\t\t{item "mine_detector" 99}
+\t\t\t{item "wirecutters" 99}
+\t\t\t{item "binocular" 99}
+\t\t\t{item "shovel_ger" 99}
+\t\t\t{item "sandbag_vehicle" 99}
+\t\t\t{item "tent_kit" 99}
+\t\t\t{item "mine m1a1_cheat" 99}
+\t\t\t{item "mine s_cheat" 99}
+\t\t}
+\t}"""
+    ammo_def = """{actor
+\t(include "/properties/ammo_box.ext")
+\t(include "/cheats/cheat_supply.inc")
+\t{extension "inf_crate.mdl"}
+\t{props "vision_lev00_can" "ammo_crate" "no_recrew_logic"}
+\t("cheat_supply_ammo")
+\t{extender "inventory"
+\t\t{Box
+\t\t}
+\t}
+\t{mass 100}
+}
+""".replace("\n", "\r\n")
     ammo_global_def = """{actor
 \t(include "/properties/ammo_box.ext")
 \t(include "/cheats/cheat_supply.inc")
@@ -210,7 +393,15 @@ def rewrite_supply_and_entities():
 \t}
 \t{mass 100}
 }
-"""
+""".replace("\n", "\r\n")
+    armory_def = f"""{{actor
+\t(include "/properties/ammo_box.ext")
+\t{{extension "../ammo_cheatsmod/inf_crate.mdl"}}
+\t{{props "vision_lev00_can" "ammo_crate" "no_recrew_logic" "cheatsmod_armory"}}
+{armory_box_block}
+\t{{mass 100}}
+}}
+""".replace("\n", "\r\n")
     mace_probe_def = """{actor
 \t(include "/properties/ammo_box.ext")
 \t{extension "../ammo_cheatsmod/inf_crate.mdl"}
@@ -247,7 +438,10 @@ def rewrite_supply_and_entities():
                 or nl.startswith("inventory/mine_antitank_cheat/")
                 or nl.startswith("inventory/mine_ap/")
                 or nl.startswith("inventory/mine_s_cheat/")
+                or nl == "service/ammo_cheatsmod/ammo_cheatsmod.def"
                 or nl == "service/ammo_cheatsmod_global/ammo_cheatsmod_global.def"
+                or nl == "service/armory_cheatsmod/armory_cheatsmod.def"
+                or nl == "service/paradrop_ammo/paradrop_ammo_cheatsmod.def"
                 or nl == "service/cheatsmod_mace_probe/cheatsmod_mace_probe.def"
             ):
                 continue
@@ -260,10 +454,19 @@ def rewrite_supply_and_entities():
                 data = data.replace(b'{diffuse "mine_s_cheat"}', b'{diffuse "s_mine"}')
             zout.writestr(f"inventory/mine_s_cheat/{fname}", data)
         zout.writestr("inventory/mine_s_cheat/mine_s_cheat.def", mine_ap_def.encode("utf-8"))
+        zout.writestr("service/ammo_cheatsmod/ammo_cheatsmod.def", ammo_def.encode("utf-8"))
         zout.writestr("service/ammo_cheatsmod_global/ammo_cheatsmod_global.def", ammo_global_def.encode("utf-8"))
+        zout.writestr("service/armory_cheatsmod/armory_cheatsmod.def", armory_def.encode("utf-8"))
         zout.writestr("service/cheatsmod_mace_probe/cheatsmod_mace_probe.def", mace_probe_def.encode("utf-8"))
     os.replace(tmp_pak, ent_pak)
-    print("Updated entity.pak (matching mine folders + cheat_mine_drop/cheatsmod_inf_ammo/mace_probe + human stubs).")
+    with zipfile.ZipFile(ent_pak, "r") as zchk:
+        names = set(zchk.namelist())
+        assert "service/ammo_cheatsmod/inf_crate.mdl" in names, "Missing service/ammo_cheatsmod/inf_crate.mdl in entity.pak!"
+        assert "service/ammo_cheatsmod/ammo_cheatsmod.def" in names, "Missing ammo_cheatsmod.def in entity.pak!"
+        assert "service/ammo_cheatsmod_global/ammo_cheatsmod_global.def" in names, "Missing ammo_cheatsmod_global.def in entity.pak!"
+        assert "service/armory_cheatsmod/armory_cheatsmod.def" in names, "Missing armory_cheatsmod.def in entity.pak!"
+        assert "service/paradrop_ammo/paradrop_ammo_cheatsmod.def" not in names, "paradrop_ammo_cheatsmod.def should be removed!"
+    print("Updated entity.pak (pure resupply ammo boxes + standalone armory_cheatsmod chest + mines/mace_probe).")
 
     # 3. Update gamelogic.pak: add fast lightweight m1a1_cheat.mine & s_cheat.mine stuff definitions
     m1a1_cheat_mine = """{from "pattern antitank"
@@ -1260,6 +1463,74 @@ def make_miner_trigger():
 \t\t\t\t\t}}
 \t\t\t\t\t{{"trigger"
 \t\t\t\t\t\t{{name "cheats/units/fast_miner"}}
+\t\t\t\t\t}}
+\t\t\t\t}}
+\t\t\t}}"""
+
+
+def make_armory_chest_trigger():
+    sel_armory = """\t\t\t\t\t\t{selector
+\t\t\t\t\t\t\t{source advanced}
+\t\t\t\t\t\t\t{ignore_captured_by_user 0}
+\t\t\t\t\t\t\t{group
+\t\t\t\t\t\t\t\t{include
+\t\t\t\t\t\t\t\t\t{prop
+\t\t\t\t\t\t\t\t\t\t{prop cheatsmod_armory}
+\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t{exclude
+\t\t\t\t\t\t\t\t\t{tag
+\t\t\t\t\t\t\t\t\t\t{tag cheat_delete}
+\t\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t\t}
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t}"""
+    player_assign = []
+    for p in range(8):
+        player_assign.append(f"""\t\t\t\t\t{{"if"
+\t\t\t\t\t\t{{condition
+\t\t\t\t\t\t\t{{type cmp_i}}
+\t\t\t\t\t\t\t{{var "cheat_options-player$"}}
+\t\t\t\t\t\t\t{{op "=="}}
+\t\t\t\t\t\t\t{{value {p}}}
+\t\t\t\t\t\t}}
+\t\t\t\t\t\t{{"player"
+{sel_armory.replace(chr(9)*6, chr(9)*7)}
+\t\t\t\t\t\t\t{{operation set}}
+\t\t\t\t\t\t\t{{player "{p}"}}
+\t\t\t\t\t\t}}
+\t\t\t\t\t}}""")
+    return f"""\t\t\t{{"cheats/units/armory"
+\t\t\t\t{{condition
+\t\t\t\t\t{{terms
+\t\t\t\t\t\t{{"1.event"
+\t\t\t\t\t\t\t{{id "cheats/armory"}}
+\t\t\t\t\t\t}}
+\t\t\t\t\t}}
+\t\t\t\t}}
+\t\t\t\t{{actions
+\t\t\t\t\t{{"spawn"
+\t\t\t\t\t\t{{entity "armory_cheatsmod"}}
+\t\t\t\t\t\t{{waypoint "7901"}}
+\t\t\t\t\t}}
+\t\t\t\t\t{{"delay"
+\t\t\t\t\t\t{{time 0.1}}
+\t\t\t\t\t}}
+{chr(10).join(player_assign)}
+\t\t\t\t\t{{"entity_state"
+{sel_armory}
+\t\t\t\t\t\t{{tag_add cheat_delete}}
+\t\t\t\t\t}}
+\t\t\t\t\t{{"event"
+\t\t\t\t\t\t{{event "cheats/armory"}}
+\t\t\t\t\t\t{{mode reset}}
+\t\t\t\t\t\t{{delay 0}}
+\t\t\t\t\t}}
+\t\t\t\t\t{{"delay"
+\t\t\t\t\t\t{{time 0.1}}
+\t\t\t\t\t}}
+\t\t\t\t\t{{"trigger"
+\t\t\t\t\t\t{{name "cheats/units/armory"}}
 \t\t\t\t\t}}
 \t\t\t\t}}
 \t\t\t}}"""
@@ -2916,6 +3187,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     )
     if '{event "cheats/fast_miner"}' not in txt:
         txt = txt.replace('{event "cheat_delete"}', '{event "cheat_delete"}\n\t\t{event "cheats/fast_miner"}\n\t\t{event "cheats/conquest_win"}', 1)
+    if '{event "cheats/armory"}' not in txt:
+        txt = txt.replace('{event "cheats/fast_miner"}', '{event "cheats/fast_miner"}\n\t\t{event "cheats/armory"}', 1)
     if '{event "cheatmod/spawn/infa/9"}' not in txt:
         txt = txt.replace(
             '{event "cheatmod/spawn/infa/8"}',
@@ -3001,7 +3274,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
             1,
         )
 
-    # 4. Add cheat_miner reinforcement button right before cheat_mine
+    # 4. Add cheat_miner reinforcement button right before cheat_mine, and cheat_armory right before cheat_ammo
     if '{"cheat_miner"' not in txt:
         miner_btn = """\t\t\t{"cheat_miner"
 \t\t\t\t{state hidden}
@@ -3020,6 +3293,24 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
             miner_btn + '\n\t\t\t{"cheat_mine"\n',
             1,
         )
+    if '{"cheat_armory"' not in txt:
+        armory_btn = """\t\t\t{"cheat_armory"
+\t\t\t\t{state hidden}
+\t\t\t\t{text "Armory Chest"}
+\t\t\t\t{image inf_crate_usa}
+\t\t\t\t{hint "Click on ground to spawn OP Armory Chest (99x weapons, gear & ammo - no auto-resupply)"}
+\t\t\t\t{count -1}
+\t\t\t\t{score 0}
+\t\t\t\t{delay 0}
+\t\t\t\t{eventStart "cheat_click"}
+\t\t\t\t{eventEnd "cheats/armory"}
+\t\t\t\t{waypoint "7901"}
+\t\t\t}"""
+        txt = txt.replace(
+            '\t\t\t{"cheat_ammo"\n',
+            armory_btn + '\n\t\t\t{"cheat_ammo"\n',
+            1,
+        )
 
     # 4b. Polish all button icons, titles, and tooltips (runs AFTER inserting new buttons!)
     button_updates = {
@@ -3027,7 +3318,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         "cheatmenu_1": ('"Spawn Units"', '"whitesnoop/cheats/menu_spawn"', '"Spawn infantry, squads, BTRs, tanks, artillery, aircraft, or support tools"'),
         "cheatmenu_2": ('"Cheats"', '"whitesnoop/cheats/menu_cheats"', '"Combat cheats: God Mode, Infinite Ammo, Range, Instakill, Max Veterancy, Repairs, Instant Win"'),
         "cheatmenu_3": ('"Settings"', '"whitesnoop/cheats/menu_settings"', '"Player slot override (0-7) and aircraft spawn altitude"'),
-        "cheatspawnmenu_support": ('"Support"', '"whitesnoop/cheats/menu_support"', '"Ammo Boxes, Fast Mine Engineer, AT/AP Mines, Artillery, Mortar & Clear Cheated"'),
+        "cheatspawnmenu_support": ('"Support"', '"whitesnoop/cheats/menu_support"', '"Ammo Boxes, Armory Chest, Fast Mine Engineer, AT/AP Mines, Artillery, Mortar & Clear Cheated"'),
         "cheatspawnmenu_infantry": ('"Infantry"', None, '"Spawn single soldiers or full infantry squads"'),
         "cheatspawnmenu_vehicles": ('"Tanks & Vehicles"', None, '"Spawn BTRs, light, medium, or heavy tanks"'),
         "cheatspawnmenu_artillery": ('"Artillery"', None, '"Spawn towed artillery & AT/AA guns"'),
@@ -3055,6 +3346,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         "cheat_miner": ('"Fast Mine Engineer"', '"whitesnoop/cheats/fastminer"', '"Click on ground to spawn Engineer with 40 AT + 40 AP instant (0.1s) mines. Hold Shift to queue!"'),
         "cheat_mine": ('"AT Mines (x8)"', None, '"Click on the ground to drop 8 armed Anti-Tank mines"'),
         "cheat_mine_ap": ('"AP Mines (x8)"', None, '"Click on the ground to drop 8 armed Anti-Personnel mines"'),
+        "cheat_armory": ('"Armory Chest"', 'inf_crate_usa', '"Click on ground to spawn OP Armory Chest (99x weapons, gear & ammo - no auto-resupply)"'),
         "cheat_ammo": ('"Ammo Box"', None, '"Click on ground to deploy an FPS-friendly resupply crate (all factions + MACE)"'),
         "cheat_ammodrop": ('"Paradrop Ammo"', None, '"Click on the ground to paradrop a supply crate at cursor"'),
         "cheat_delete": ('"Clear Cheated"', None, '"Delete all units & objects spawned by CheatsMod from the map"'),
@@ -3115,7 +3407,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     txt = txt.replace(anchor_ger, ret_blk + anchor_ger, 1)
     assert txt.count('{"cheat_return"') == 1 and txt.find('{"cheat_return"') < txt.find('{"changecountry_ger"')
 
-    # 5. Show & hide cheat_miner in Support menu (20:supportcheats)
+    # 5. Show & hide cheat_miner and cheat_armory in Support menu (20:supportcheats)
     if "{name cheat_miner}" not in txt:
         txt = txt.replace(
             '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation show}\n\t\t\t\t\t\t{name cheat_mine}\n\t\t\t\t\t}',
@@ -3124,6 +3416,15 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         txt = txt.replace(
             '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation hide}\n\t\t\t\t\t\t{name cheat_mine}\n\t\t\t\t\t}',
             '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation hide}\n\t\t\t\t\t\t{name cheat_miner}\n\t\t\t\t\t}\n\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation hide}\n\t\t\t\t\t\t{name cheat_mine}\n\t\t\t\t\t}',
+        )
+    if "{name cheat_armory}" not in txt:
+        txt = txt.replace(
+            '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation show}\n\t\t\t\t\t\t{name cheat_ammo}\n\t\t\t\t\t}',
+            '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation show}\n\t\t\t\t\t\t{name cheat_armory}\n\t\t\t\t\t}\n\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation show}\n\t\t\t\t\t\t{name cheat_ammo}\n\t\t\t\t\t}',
+        )
+        txt = txt.replace(
+            '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation hide}\n\t\t\t\t\t\t{name cheat_ammo}\n\t\t\t\t\t}',
+            '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation hide}\n\t\t\t\t\t\t{name cheat_armory}\n\t\t\t\t\t}\n\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation hide}\n\t\t\t\t\t\t{name cheat_ammo}\n\t\t\t\t\t}',
         )
 
     # 6. Show cheat_repair & cheat_conquest_win in cheat_menu/show/99:cheats + hide in 99:cheats + fix swapped aimrange icons!
@@ -3171,7 +3472,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     vars_anchor = '\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_infammo$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
     for vinit in ('cheat_options-player$', 'cheat_player_detected$', 'cheat_mace_active$', 'cheat_jpn_inf_active$'):
         txt = txt.replace(f'\n\t\t\t\t\t{{"set_i"\n\t\t\t\t\t\t{{var "{vinit}"}}\n\t\t\t\t\t\t{{op "="}}\n\t\t\t\t\t\t{{value 0}}\n\t\t\t\t\t}}', '')
-    for ev_rst in ('cheats/addexp', 'cheats/conquest_win', 'cheat_repair', 'cheats/destroyarmor', 'cheats/fast_miner', 'cheat_money'):
+    for ev_rst in ('cheats/addexp', 'cheats/conquest_win', 'cheat_repair', 'cheats/destroyarmor', 'cheats/fast_miner', 'cheats/armory', 'cheat_money'):
         txt = txt.replace(f'\n\t\t\t\t\t{{"event"\n\t\t\t\t\t\t{{event "{ev_rst}"}}\n\t\t\t\t\t\t{{mode reset}}\n\t\t\t\t\t\t{{delay 0}}\n\t\t\t\t\t}}', '')
     vars_init_blk = (
         '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_options-player$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
@@ -3183,6 +3484,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheat_repair"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/destroyarmor"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/fast_miner"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
+        '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/armory"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheat_money"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
     )
     assert vars_anchor in txt, f"cheats/set/vars anchor not found in {label}"
@@ -3195,6 +3497,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         '{"cheats/active/repair"',
         '{"cheats/active/conquest_win"',
         '{"cheats/units/fast_miner"',
+        '{"cheats/units/armory"',
         '{"cheat_menu/modtanks//btr"',
         '{"cheat_menu/show/infantry/4:single"',
         '{"cheat_menu/tanks/hide/brit"',
@@ -3244,6 +3547,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         + make_conquest_win_trigger(is_dcg=is_dcg)
         + "\n"
         + make_miner_trigger()
+        + "\n"
+        + make_armory_chest_trigger()
         + "\n"
         + make_single_infantry_show_hide_triggers()
         + "\n"
@@ -3675,6 +3980,9 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
 \t\t\t}}"""
     txt, _ = replace_trigger_block(txt, '{"cheats/infammo"', new_infammo_trig)
 
+    # 10b. Keep Paradrop Ammo (cheats/dropammo) on vanilla paradrop_ammo_ger (pure resupply)
+    txt = txt.replace('{entity "paradrop_ammo_cheatsmod"}', '{entity "paradrop_ammo_ger"}')
+
     # 11. Add {delay 1} to continuous triggers (godmodecheckon, weakenemy, fuel_on) so they don't run 60x/sec
     #     AND strip any legacy blanket {state user_control} blocks so AI bots in Conquest/Skirmish are NEVER buffed!
     god_uc = '\t\t\t\t\t{"entity_state"\n\t\t\t\t\t\t{selector\n\t\t\t\t\t\t\t{source advanced}\n\t\t\t\t\t\t\t{ignore_captured_by_user 0}\n\t\t\t\t\t\t\t{group\n\t\t\t\t\t\t\t\t{select\n\t\t\t\t\t\t\t\t\t{state\n\t\t\t\t\t\t\t\t\t\t{state user_control}\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t\t{impregnability full}\n\t\t\t\t\t}\n'
@@ -3778,6 +4086,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
             bname = f"cheat_mace_{fk}_art_{idx:02d}" if kind == "art" else f"cheat_mace_{fk}_tank_{pref}_{idx:02d}"
             assert f'{{"{bname}"' in txt, f"Missing MACE button {bname} in {label}"
     assert '"cheat_deletet"' not in txt, f"Typo cheat_deletet still present in {label}"
+    assert '{entity "paradrop_ammo_ger"}' in txt and '{entity "paradrop_ammo_cheatsmod"}' not in txt, f"Expected vanilla paradrop_ammo_ger in {label}"
+    assert '{"cheat_armory"' in txt and '{name cheat_armory}' in txt and '{entity "armory_cheatsmod"}' in txt, f"Missing Armory Chest wiring in {label}"
     assert '0xf006' in txt and '0xa00b' in txt
 
     print(f"Patched {label}: addexp={ok1}, destroyarmor={ok2}, aimrange={ok3}, braces OK ({opens}), vars OK (undeclared={sorted(undeclared)}), wps={declared_wps}, zero Chinese.")

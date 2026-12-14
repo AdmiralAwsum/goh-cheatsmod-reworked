@@ -1,0 +1,40 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CheatsMod 2.6 Reworked\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "desc/entity/ammo_cheatsmod"
+msgid "CheatsMod Ammo Crate"
+msgstr ""
+
+msgctxt "info/special/ammo_cheatsmod"
+msgid "<c(c3baae)>Unlimited Supply</c>"
+msgstr ""
+
+msgctxt "desc/entity/ammo_cheatsmod_global"
+msgid "CheatsMod Global Ammo Crate"
+msgstr ""
+
+msgctxt "info/special/ammo_cheatsmod_global"
+msgid "<c(c3baae)>500m Unlimited Supply</c>"
+msgstr ""
+
+msgctxt "desc/entity/armory_cheatsmod"
+msgid "OP Armory & Equipment Chest"
+msgstr ""
+
+msgctxt "info/special/armory_cheatsmod"
+msgid "<c(c3baae)>99x Weapons & Ammo (No Auto-Resupply)</c>"
+msgstr ""
+
+msgctxt "desc/stuff/m1a1_cheat mine"
+msgid "Anti-Tank M1A1 Mine (0.1s Instant)"
+msgstr ""
+
+msgctxt "desc/stuff/s_cheat mine"
+msgid "Anti-Personnel S-Mine (0.1s Instant)"
+msgstr ""
