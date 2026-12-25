@@ -1,7 +1,7 @@
 {mod
 	{name "CheatsMod 2.6 (1.069 + Conquest Fix)"}
 	{tags "Mod"}
-	{desc "CheatsMod 2.6 Reworked for v1.069.0, Vanilla & MACE. Persistent Conquest UI, UK & Imperial Japan + 88 MACE unique vehicles, OP Armory Chest (99x all-faction weapons/gear/ammo, no auto-resupply), Fast Mine Engineer, Instant Win, Repair All, and FPS-friendly resupply crates."}
+	{desc "CheatsMod 2.6 Reworked for MACE (v1.069.0). Targeted exclusively at MACE (no Vanilla or other overhaul mod support). Includes integrated Imperial Japan infantry/squads/crews/vehicles, 88 all-faction MACE unique vehicles, UK/Commonwealth, 16-slot player auto-detection (0-15), OP Armory Chest, Fast Mine Engineer, Instant Win, Repair All, and persistent Conquest UI."}
 	{minGameVersion "1.069.0"}
 	{maxGameVersion "any"}
 }

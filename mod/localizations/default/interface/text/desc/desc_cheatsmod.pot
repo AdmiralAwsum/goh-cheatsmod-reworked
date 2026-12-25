@@ -28,7 +28,7 @@ msgid "OP Armory & Equipment Chest"
 msgstr ""
 
 msgctxt "info/special/armory_cheatsmod"
-msgid "<c(c3baae)>99x Weapons & Ammo (No Auto-Resupply)</c>"
+msgid "<c(c3baae)>All-Faction Weapons & Ammo (No Auto-Resupply)</c>"
 msgstr ""
 
 msgctxt "desc/stuff/m1a1_cheat mine"

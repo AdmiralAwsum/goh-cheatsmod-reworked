@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.6 Reworked — MACE-Only Unified Release, 16-Slot Support & Codebase Audit Fixes
+
+* **Unified Single Mod (MACE-Only):**
+  * Integrated all `31` Japanese single infantry, squad, and authentic tank/artillery crew templates (`mace_humans.mi` / `mace_human_tags.mi`) directly into the main mod and removed the separate `CheatsMod 2.6 - MACE Japan Infantry Addon` submod.
+  * Removed the runtime MACE probe (`cheatsmod_mace_probe`) so Imperial Japan and all `88` all-faction MACE unique vehicles are active immediately at mission start with zero startup delay.
+  * Restored MACE's `16` Frontlines `.mi` map overrides in `resource/map/multi.pak`.
+  * Updated documentation and Steam Workshop page to state clearly that this mod is targeted exclusively at **MACE** (Vanilla and other overhaul mods are not supported).
+* **16-Player Slot Expansion (`0`–`15`):**
+  * Expanded auto player detection, Settings player switcher (`Player 1`–`Player 16`), all cheats, and all unit spawners from `8` slots (`0`–`7`) to all `16` GEM2 player slots (`0`–`15`) to fix long Dynamic Conquest sessions where the engine assigns the human player to slot `8+`.
+* **Codebase Audit Bug Fixes:**
+  * **Armory Chest Overflow Fix (`armory_cheatsmod.def`):** Removed invalid `99` quantity counts from non-stackable weapons and tools (which previously overflowed the box with Panzerschrecks on item #1 and dropped the remaining 102 items). All `37` firearms/launchers/flamethrowers now spawn loaded (`filled`/`filling`) alongside generous stackable ammo, grenades, flares, bandages, repair kits, and `0.1s` cheat mines inside `{Size 36 24}` so 100% of all `103` items fit cleanly with spare space for gear swapping.
+  * **US Medium Tank #9 Rearm Fix:** Fixed copy-paste bug in `cheats/tanks/american/medium/9` (`M4A3 (105) HVSS`) where the trigger rearmed `cheats/tanks/american/medium/8` instead of itself, causing it to stop working after the first spawn.
+  * **`m_cheats.mi` Player Slot Alignment Fix:** Normalized all `10` legacy player blocks (`0`–`15`) in `m_cheats.mi`, fixing original CheatsMod 2.6 off-by-one/duplicated `0`–`7` → `1`–`8` mappings.
+  * **Repair Vehicles Log Spam Fix:** Excluded `{prop ammo_crate}` from `cheats/active/repair` vehicle selectors, eliminating 33× `Component "..." not found in ammo_cheatsmod_global` warnings in `game.log` on every Repair click.
+  * **Dead Script Cleanup:** Removed dead `outdated_game_cheat` button show call and `15` dead `{"trigger"}` calls referencing removed legacy triggers.
+
 ## 2.6 Reworked — OP Armory Chest (All-Faction Weapons, Gear & Ammo)
 
 * **New Support Menu Option — `Armory Chest` (`cheat_armory` → `armory_cheatsmod`):**

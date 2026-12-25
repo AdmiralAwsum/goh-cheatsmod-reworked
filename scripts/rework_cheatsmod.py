@@ -9,6 +9,7 @@ import roster_data
 
 MOD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mod")
 GOH_DIR = os.environ.get("GOH_DIR", r"D:\SteamLibrary\steamapps\common\Call to Arms - Gates of Hell")
+MACE_DIR = os.environ.get("MACE_DIR", r"D:\SteamLibrary\steamapps\workshop\content\400750\2905667604")
 
 
 def remove_chinese_docs():
@@ -178,7 +179,7 @@ msgid "OP Armory & Equipment Chest"
 msgstr ""
 
 msgctxt "info/special/armory_cheatsmod"
-msgid "<c(c3baae)>99x Weapons & Ammo (No Auto-Resupply)</c>"
+msgid "<c(c3baae)>All-Faction Weapons & Ammo (No Auto-Resupply)</c>"
 msgstr ""
 
 msgctxt "desc/stuff/m1a1_cheat mine"
@@ -279,96 +280,96 @@ def rewrite_supply_and_entities():
 """
     armory_box_block = """\t{extender "inventory"
 \t\t{box
-\t\t\t{Size 36 22}
+\t\t\t{Size 36 24}
 \t\t\t{weight 10000000}
 
 \t\t\t;// 1. Anti-Tank Launchers & AT Rifles + Ammo (All 5 Factions)
-\t\t\t{item "panzershreck_54 weapon" 99 filled}
+\t\t\t{item "panzershreck_54 weapon" filled}
 \t\t\t{item "panzershreck ammo" 200}
-\t\t\t{item "panzerfaust_100 weapon" 99 filled}
-\t\t\t{item "bazooka_m9a1" 99 filling "bazooka ammo heatb" 1}
+\t\t\t{item "panzerfaust_100 weapon" filled}
+\t\t\t{item "bazooka_m9a1" filling "bazooka ammo heatb" 1}
 \t\t\t{item "bazooka ammo heatb" 200}
 \t\t\t{item "bazooka ammo wp" 99}
-\t\t\t{item "recoilless_m18" 99 filling "recoilless ammo heat" 1}
+\t\t\t{item "recoilless_m18" filling "recoilless ammo heat" 1}
 \t\t\t{item "recoilless ammo heat" 200}
 \t\t\t{item "recoilless ammo he" 99}
-\t\t\t{item "piat" 99 filling "piat_bomb ammo heata" 1}
+\t\t\t{item "piat" filling "piat_bomb ammo heata" 1}
 \t\t\t{item "piat_bomb ammo heata" 200}
-\t\t\t{item "ptrs" 99 filled}
+\t\t\t{item "ptrs" filled}
 \t\t\t{item "atrifle_rus ammo" 500}
-\t\t\t{item "boys_mk1" 99 filling "atrifle_eng ap2 ammo" 5}
+\t\t\t{item "boys_mk1" filling "atrifle_eng ap2 ammo" 5}
 \t\t\t{item "atrifle_eng ap2 ammo" 500}
-\t\t\t{item "pzb_39" 99 filled}
+\t\t\t{item "pzb_39" filled}
 \t\t\t{item "atrifle_ger ammo" 500}
 
 \t\t\t;// 2. Assault Rifles & Elite Full-Auto + Ammo (All 5 Factions)
-\t\t\t{item "stg44_scope" 99 filled}
-\t\t\t{item "stg44" 99 filled}
+\t\t\t{item "stg44_scope" filled}
+\t\t\t{item "stg44" filled}
 \t\t\t{item "stg44 ammo" 5000}
-\t\t\t{item "fg42_scope" 99 filled}
+\t\t\t{item "fg42_scope" filled}
 \t\t\t{item "fg42 ammo" 5000}
-\t\t\t{item "avt40" 99 filled}
+\t\t\t{item "avt40" filled}
 \t\t\t{item "rifle_rus svt ammo" 3000}
-\t\t\t{item "ppsh41_drum" 99 filled}
+\t\t\t{item "ppsh41_drum" filled}
 \t\t\t{item "ppsh_drum ammo" 5000}
-\t\t\t{item "bar_bipod" 99 filled}
+\t\t\t{item "bar_bipod" filled}
 \t\t\t{item "bar_mag ammo" 3000}
-\t\t\t{item "thompson_m1928a1_50" 99 filled}
+\t\t\t{item "thompson_m1928a1_50" filled}
 \t\t\t{item "thompson_mag drum ammo" 5000}
-\t\t\t{item "m1_carbine" 99 filled}
+\t\t\t{item "m1_carbine" filled}
 \t\t\t{item "m1_carbine_mag ammo" 3000}
-\t\t\t{item "suomi_m31_sjr_drum" 99 filled}
+\t\t\t{item "suomi_m31_sjr_drum" filled}
 \t\t\t{item "suomi_drum ammo" 5000}
-\t\t\t{item "lanchester_mk1_2" 99 filled}
+\t\t\t{item "lanchester_mk1_2" filled}
 \t\t\t{item "lanchester_mag eng_smg ammo" 5000}
-\t\t\t{item "sten_mk6" 99 filled}
+\t\t\t{item "sten_mk6" filled}
 \t\t\t{item "sten_mag eng_smg ammo" 3000}
-\t\t\t{item "de_lisle_carbine" 99 filled}
+\t\t\t{item "de_lisle_carbine" filled}
 \t\t\t{item "de_lisle_carbine_mag ammo" 1000}
 
 \t\t\t;// 3. Portable Machine Guns + Ammo (All 5 Factions)
-\t\t\t{item "mg42_belt" 99 filling "ammo mgun_ger belt ap" 100}
+\t\t\t{item "mg42_belt" filling "ammo mgun_ger belt ap" 100}
 \t\t\t{item "ammo mgun_ger belt ap" 9999}
-\t\t\t{item "browning_m19a6" 99 filled}
+\t\t\t{item "browning_m19a6" filled}
 \t\t\t{item "ammo mgun_usa belt" 9999}
-\t\t\t{item "dt_bipod" 99 filled}
+\t\t\t{item "dt_bipod" filled}
 \t\t\t{item "mgun_rus dt ammo" 5000}
-\t\t\t{item "dp_bipod" 99 filled}
+\t\t\t{item "dp_bipod" filled}
 \t\t\t{item "mgun_rus dp ammo" 5000}
-\t\t\t{item "bren_mk2_drum" 99 filled}
+\t\t\t{item "bren_mk2_drum" filled}
 \t\t\t{item "ammo bren_drum_mag" 5000}
-\t\t\t{item "m26" 99 filled}
+\t\t\t{item "m26" filled}
 \t\t\t{item "m26 ammo" 3000}
 
 \t\t\t;// 4. Semi-Auto & Elite Sniper Rifles + Ammo (All 5 Factions)
-\t\t\t{item "g43_scope" 99 filled}
+\t\t\t{item "g43_scope" filled}
 \t\t\t{item "rifle_ger gewehr ammo" 2000}
-\t\t\t{item "svt40" 99 filled}
-\t\t\t{item "mosin_scope" 99 filled}
-\t\t\t{item "mosin_m27_scope" 99 filled}
+\t\t\t{item "svt40" filled}
+\t\t\t{item "mosin_scope" filled}
+\t\t\t{item "mosin_m27_scope" filled}
 \t\t\t{item "rifle_rus clip ammo" 2000}
-\t\t\t{item "m1903a4" 99 filling "rifle_usa clip ap ammo" 5}
+\t\t\t{item "m1903a4" filling "rifle_usa clip ap ammo" 5}
 \t\t\t{item "rifle_usa clip ap ammo" 2000}
-\t\t\t{item "enfield_no4_mk1t" 99 filled}
+\t\t\t{item "enfield_no4_mk1t" filled}
 \t\t\t{item "rifle_eng clip ammo" 2000}
 
 \t\t\t;// 5. OP Special Gear (Body Armor, Flamethrowers + Fuel, Off-Map Artillery Flares, Silenced Pistol + Ammo)
-\t\t\t{item "sn40_body_armor" 99}
-\t\t\t{item "fmw_41_flame_thrower" 99 filled}
-\t\t\t{item "roks_3_flame_thrower" 99 filled}
-\t\t\t{item "m2_flame_thrower" 99 filled}
+\t\t\t{item "sn40_body_armor"}
+\t\t\t{item "fmw_41_flame_thrower" filled}
+\t\t\t{item "roks_3_flame_thrower" filled}
+\t\t\t{item "m2_flame_thrower" filled}
 \t\t\t{item "ammo flame_thrower" 9900}
-\t\t\t{item "flaregun_anm8" 99 filling "flare_usa artillery_240" 1}
+\t\t\t{item "flaregun_anm8" filling "flare_usa artillery_240" 1}
 \t\t\t{item "flare_usa artillery_240" 99}
 \t\t\t{item "flare_usa artillery_203_vt" 99}
-\t\t\t{item "welrod" 99 filled}
+\t\t\t{item "welrod" filled}
 \t\t\t{item "7_65mm_pistol ammo" 1000}
 
-\t\t\t;// 6. Heavy Charges, AT Grenades, WP, Smokes & Frags (All 99x)
-\t\t\t{item "geballteladung_3kg" 99}
-\t\t\t{item "satchel_charge_usa" 99}
-\t\t\t{item "satchel_charge_rus" 99}
-\t\t\t{item "dynamite_ger_x7" 99}
+\t\t\t;// 6. Heavy Charges, AT Grenades, WP, Smokes & Frags
+\t\t\t{item "geballteladung_3kg" 10}
+\t\t\t{item "satchel_charge_usa" 10}
+\t\t\t{item "satchel_charge_rus" 10}
+\t\t\t{item "dynamite_ger_x7" 10}
 \t\t\t{item "hafthohlladung grenade" 99}
 \t\t\t{item "m24_geballteladung grenade" 99}
 \t\t\t{item "rpg43 grenade" 99}
@@ -382,20 +383,20 @@ def rewrite_supply_and_entities():
 \t\t\t{item "mk2 grenade" 99}
 \t\t\t{item "f1 grenade" 99}
 
-\t\t\t;// 7. Pioneer, Medical, Recon, Tank Sandbags, Medic Tent & Instant 0.1s Cheat Mines (All 99x)
-\t\t\t{item "repair_kit" 99}
-\t\t\t{item "morphine" 99}
-\t\t\t{item "bandage_ger" 99}
-\t\t\t{item "bandage_usa" 99}
-\t\t\t{item "bandage_rus" 99}
-\t\t\t{item "bandage_eng" 99}
-\t\t\t{item "bandage_fin" 99}
-\t\t\t{item "mine_detector" 99}
-\t\t\t{item "wirecutters" 99}
-\t\t\t{item "binocular" 99}
-\t\t\t{item "shovel_ger" 99}
-\t\t\t{item "sandbag_vehicle" 99}
-\t\t\t{item "tent_kit" 99}
+\t\t\t;// 7. Pioneer, Medical, Recon, Tank Sandbags, Medic Tent & Instant 0.1s Cheat Mines
+\t\t\t{item "repair_kit" 5}
+\t\t\t{item "morphine" 4}
+\t\t\t{item "bandage_ger" 4}
+\t\t\t{item "bandage_usa" 4}
+\t\t\t{item "bandage_rus" 4}
+\t\t\t{item "bandage_eng" 4}
+\t\t\t{item "bandage_fin" 4}
+\t\t\t{item "mine_detector"}
+\t\t\t{item "wirecutters"}
+\t\t\t{item "binocular"}
+\t\t\t{item "shovel_ger"}
+\t\t\t{item "sandbag_vehicle"}
+\t\t\t{item "tent_kit" 5}
 \t\t\t{item "mine m1a1_cheat" 99}
 \t\t\t{item "mine s_cheat" 99}
 \t\t}
@@ -434,17 +435,6 @@ def rewrite_supply_and_entities():
 \t{{mass 100}}
 }}
 """.replace("\n", "\r\n")
-    mace_probe_def = """{actor
-\t(include "/properties/ammo_box.ext")
-\t{extension "../ammo_cheatsmod/inf_crate.mdl"}
-\t{props "type_21_rocket_booster_stat" "cheatsmod_mace_probe"}
-\t{mass 1}
-}
-"""
-    stub_txt = "; Empty stub (populated by optional CheatsMod MACE Japan Infantry Addon)\r\n"
-    for stub_name in ("mace_humans.mi", "mace_human_tags.mi"):
-        with open(os.path.join(MOD, "resource", "cheats", stub_name), "w", encoding="utf-8", newline="") as f:
-            f.write(stub_txt)
 
     ent_pak = os.path.join(MOD, "resource", "entity", "entity.pak")
     tmp_pak = ent_pak + ".tmp"
@@ -489,7 +479,6 @@ def rewrite_supply_and_entities():
         zout.writestr("service/ammo_cheatsmod/ammo_cheatsmod.def", ammo_def.encode("utf-8"))
         zout.writestr("service/ammo_cheatsmod_global/ammo_cheatsmod_global.def", ammo_global_def.encode("utf-8"))
         zout.writestr("service/armory_cheatsmod/armory_cheatsmod.def", armory_def.encode("utf-8"))
-        zout.writestr("service/cheatsmod_mace_probe/cheatsmod_mace_probe.def", mace_probe_def.encode("utf-8"))
     os.replace(tmp_pak, ent_pak)
     with zipfile.ZipFile(ent_pak, "r") as zchk:
         names = set(zchk.namelist())
@@ -498,7 +487,8 @@ def rewrite_supply_and_entities():
         assert "service/ammo_cheatsmod_global/ammo_cheatsmod_global.def" in names, "Missing ammo_cheatsmod_global.def in entity.pak!"
         assert "service/armory_cheatsmod/armory_cheatsmod.def" in names, "Missing armory_cheatsmod.def in entity.pak!"
         assert "service/paradrop_ammo/paradrop_ammo_cheatsmod.def" not in names, "paradrop_ammo_cheatsmod.def should be removed!"
-    print("Updated entity.pak (pure resupply ammo boxes + standalone armory_cheatsmod chest + mines/mace_probe).")
+        assert "service/cheatsmod_mace_probe/cheatsmod_mace_probe.def" not in names, "cheatsmod_mace_probe.def should be removed!"
+    print("Updated entity.pak (pure resupply ammo boxes + standalone armory_cheatsmod chest + mines).")
 
     # 3. Update gamelogic.pak: add fast lightweight m1a1_cheat.mine & s_cheat.mine stuff definitions
     m1a1_cheat_mine = """{from "pattern antitank"
@@ -1079,6 +1069,9 @@ def make_repair_trigger():
 \t\t\t\t\t\t\t\t\t\t\t{{relation enemy}}
 \t\t\t\t\t\t\t\t\t\t\t{{player "{p}"}}
 \t\t\t\t\t\t\t\t\t\t}}
+\t\t\t\t\t\t\t\t\t\t{{prop
+\t\t\t\t\t\t\t\t\t\t\t{{prop ammo_crate}}
+\t\t\t\t\t\t\t\t\t\t}}
 \t\t\t\t\t\t\t\t\t\t{{destroyed_components
 \t\t\t\t\t\t\t\t\t\t\t{{masks
 \t\t\t\t\t\t\t\t\t\t\t\t"body"
@@ -1137,6 +1130,9 @@ def make_repair_trigger():
 \t\t\t\t\t\t\t\t\t}
 \t\t\t\t\t\t\t\t}
 \t\t\t\t\t\t\t\t{exclude
+\t\t\t\t\t\t\t\t\t{prop
+\t\t\t\t\t\t\t\t\t\t{prop ammo_crate}
+\t\t\t\t\t\t\t\t\t}
 \t\t\t\t\t\t\t\t\t{state
 \t\t\t\t\t\t\t\t\t\t{state inhabited}
 \t\t\t\t\t\t\t\t\t}
@@ -1172,6 +1168,9 @@ def make_repair_trigger():
 \t\t\t\t\t\t\t\t\t}
 \t\t\t\t\t\t\t\t}
 \t\t\t\t\t\t\t\t{exclude
+\t\t\t\t\t\t\t\t\t{prop
+\t\t\t\t\t\t\t\t\t\t{prop ammo_crate}
+\t\t\t\t\t\t\t\t\t}
 \t\t\t\t\t\t\t\t\t{destroyed_components
 \t\t\t\t\t\t\t\t\t\t{masks
 \t\t\t\t\t\t\t\t\t\t\t"body"
@@ -3085,22 +3084,10 @@ def make_mace_unique_menu_and_spawn_triggers():
     return "\n".join(trigs)
 
 
-def build_mace_infantry_addon():
-    """Generate optional 3-file companion mod for Japanese single infantry, squads, and authentic crews with MACE."""
-    addon_dir = os.path.join(os.path.dirname(MOD), "mace_infantry_addon")
-    cheats_dir = os.path.join(addon_dir, "resource", "cheats")
+def write_mace_humans_to_main_mod():
+    """Integrate all 31 MACE Japanese single infantry, squad, and crew templates directly into mod/resource/cheats/."""
+    cheats_dir = os.path.join(MOD, "resource", "cheats")
     os.makedirs(cheats_dir, exist_ok=True)
-
-    mod_info = """{mod
-\t{name "CheatsMod 2.6 - MACE Japan Infantry Addon"}
-\t{tags "Mod"}
-\t{desc "Optional companion addon for CheatsMod 2.6 Reworked + MACE. Activate AFTER CheatsMod to unlock authentic Japanese single infantry, squads, and tank/artillery crews."}
-\t{minGameVersion "1.069.0"}
-\t{maxGameVersion "any"}
-}
-"""
-    with open(os.path.join(addon_dir, "mod.info"), "w", encoding="utf-8", newline="\r\n") as f:
-        f.write(mod_info)
 
     humans = []
     tags = []
@@ -3144,7 +3131,7 @@ def build_mace_infantry_addon():
         f.write("\n".join(humans) + "\n")
     with open(os.path.join(cheats_dir, "mace_human_tags.mi"), "w", encoding="utf-8", newline="\r\n") as f:
         f.write("\n".join(tags) + "\n")
-    print(f"Generated optional MACE Japan Infantry Addon ({idx} human templates) at {addon_dir}.")
+    print(f"Integrated {idx} MACE Japanese human templates directly into {cheats_dir}.")
 
 
 def patch_mi_content(raw_txt, label, is_dcg=False):
@@ -3330,7 +3317,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
 \t\t\t\t{state hidden}
 \t\t\t\t{text "Armory Chest"}
 \t\t\t\t{image inf_crate_usa}
-\t\t\t\t{hint "Click on ground to spawn OP Armory Chest (99x weapons, gear & ammo - no auto-resupply)"}
+\t\t\t\t{hint "Click on ground to spawn OP Armory Chest (all-faction weapons, gear & ammo - no auto-resupply)"}
 \t\t\t\t{count -1}
 \t\t\t\t{score 0}
 \t\t\t\t{delay 0}
@@ -3349,7 +3336,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         "cheats": ('"CheatsMod"', '"whitesnoop/menus/whitesnewps"', '"Open CheatsMod 2.6 Reworked menu (Spawn Units, Cheats, Settings)"'),
         "cheatmenu_1": ('"Spawn Units"', '"whitesnoop/cheats/menu_spawn"', '"Spawn infantry, squads, BTRs, tanks, artillery, aircraft, or support tools"'),
         "cheatmenu_2": ('"Cheats"', '"whitesnoop/cheats/menu_cheats"', '"Combat cheats: God Mode, Infinite Ammo, Range, Instakill, Max Veterancy, Repairs, Instant Win"'),
-        "cheatmenu_3": ('"Settings"', '"whitesnoop/cheats/menu_settings"', '"Player slot override (0-7) and aircraft spawn altitude"'),
+        "cheatmenu_3": ('"Settings"', '"whitesnoop/cheats/menu_settings"', '"Player slot override (0-15) and aircraft spawn altitude"'),
+        "cheat_armory": ('"Armory Chest"', None, '"Click on ground to spawn OP Armory Chest (all-faction weapons, gear & ammo - no auto-resupply)"'),
         "cheatspawnmenu_support": ('"Support"', '"whitesnoop/cheats/menu_support"', '"Ammo Boxes, Armory Chest, Fast Mine Engineer, AT/AP Mines, Artillery, Mortar & Clear Cheated"'),
         "cheatspawnmenu_infantry": ('"Infantry"', None, '"Spawn single soldiers or full infantry squads"'),
         "cheatspawnmenu_vehicles": ('"Tanks & Vehicles"', None, '"Spawn BTRs, light, medium, or heavy tanks"'),
@@ -3545,17 +3533,18 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         txt = txt.replace(swapped_aim_show, correct_aim_show, 1)
     assert correct_aim_show in txt, f"Failed to verify normalized aimrange show block in {label}"
 
-    # 7. Initialize cheat_options-player$, MACE detection vars, and reset one-shot events in cheats/set/vars idempotently
+    # 7. Initialize cheat_options-player$, MACE-always-active vars, and reset one-shot events in cheats/set/vars idempotently
     vars_anchor = '\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_infammo$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
     for vinit in ('cheat_options-player$', 'cheat_player_detected$', 'cheat_mace_active$', 'cheat_jpn_inf_active$'):
-        txt = txt.replace(f'\n\t\t\t\t\t{{"set_i"\n\t\t\t\t\t\t{{var "{vinit}"}}\n\t\t\t\t\t\t{{op "="}}\n\t\t\t\t\t\t{{value 0}}\n\t\t\t\t\t}}', '')
+        for vval in ('0', '1'):
+            txt = txt.replace(f'\n\t\t\t\t\t{{"set_i"\n\t\t\t\t\t\t{{var "{vinit}"}}\n\t\t\t\t\t\t{{op "="}}\n\t\t\t\t\t\t{{value {vval}}}\n\t\t\t\t\t}}', '')
     for ev_rst in ('cheats/addexp', 'cheats/conquest_win', 'cheat_repair', 'cheats/destroyarmor', 'cheats/fast_miner', 'cheats/armory', 'cheat_money'):
         txt = txt.replace(f'\n\t\t\t\t\t{{"event"\n\t\t\t\t\t\t{{event "{ev_rst}"}}\n\t\t\t\t\t\t{{mode reset}}\n\t\t\t\t\t\t{{delay 0}}\n\t\t\t\t\t}}', '')
     vars_init_blk = (
         '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_options-player$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_player_detected$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
-        '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_mace_active$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
-        '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_jpn_inf_active$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 0}\n\t\t\t\t\t}'
+        '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_mace_active$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 1}\n\t\t\t\t\t}'
+        '\n\t\t\t\t\t{"set_i"\n\t\t\t\t\t\t{var "cheat_jpn_inf_active$"}\n\t\t\t\t\t\t{op "="}\n\t\t\t\t\t\t{value 1}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/addexp"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheats/conquest_win"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
         '\n\t\t\t\t\t{"event"\n\t\t\t\t\t\t{event "cheat_repair"}\n\t\t\t\t\t\t{mode reset}\n\t\t\t\t\t\t{delay 0}\n\t\t\t\t\t}'
@@ -3615,8 +3604,6 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         '{"cheats/active/addexp"',
         make_auto_detect_player_trigger(is_dcg=is_dcg)
         + "\n"
-        + make_detect_mace_trigger()
-        + "\n"
         + make_addexp_trigger()
         + "\n"
         + make_repair_trigger()
@@ -3646,10 +3633,14 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     txt, ok_cst = replace_trigger_block(txt, '{"cheats/country_start"', make_country_start_trigger())
     assert ok_cst, f"cheats/country_start replace failed in {label}"
 
-    # Fix specific entity-spawn bugs inside rus/light/1 (su76 -> t27) and american/medium/12 (m36_gmc_t33 -> m36b1_gmc_t33)
-    for tname, old_ent, new_ent in (
+    # Fix specific entity-spawn & rearm bugs:
+    # - rus/light/1 (su76 -> t27)
+    # - american/medium/12 (m36_gmc_t33 -> m36b1_gmc_t33)
+    # - american/medium/9 copy-paste rearm bug ("cheats/tanks/american/medium/8" -> ".../9")
+    for tname, old_str, new_str in (
         ("cheats/tanks/rus/light/1", '{entity "su76"}', '{entity "t27"}'),
         ("cheats/tanks/american/medium/12", '{entity "m36_gmc_t33"}', '{entity "m36b1_gmc_t33"}'),
+        ("cheats/tanks/american/medium/9", '{name "cheats/tanks/american/medium/8"}', '{name "cheats/tanks/american/medium/9"}'),
     ):
         t_pos = txt.find(f'\t\t\t{{"{tname}"')
         assert t_pos != -1, f"Missing {tname} in {label}"
@@ -3662,8 +3653,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
                 if td == 0:
                     t_end = tk + 1
                     break
-        t_blk = txt[t_pos:t_end].replace(old_ent, new_ent)
-        assert new_ent in t_blk, f"Failed to patch {old_ent} -> {new_ent} in {tname}"
+        t_blk = txt[t_pos:t_end].replace(old_str, new_str)
+        assert new_str in t_blk, f"Failed to patch {old_str} -> {new_str} in {tname}"
         txt = txt[:t_pos] + t_blk + txt[t_end:]
     txt, ok2 = replace_trigger_block(txt, '{## "cheats/destroyarmor"', make_destroyarmor_trigger())
     if not ok2:
@@ -3822,11 +3813,37 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         txt,
     )
 
-    # Remove dead outdated_game_cheat hide calls that spam game.log
+    # Remove dead outdated_game_cheat hide/show calls and dead legacy trigger calls that spam game.log
     txt = txt.replace(
         '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation hide}\n\t\t\t\t\t\t{name outdated_game_cheat}\n\t\t\t\t\t}\n',
         '',
     )
+    txt = txt.replace(
+        '\t\t\t\t\t{"reinforcement"\n\t\t\t\t\t\t{operation show}\n\t\t\t\t\t\t{name outdated_game_cheat}\n\t\t\t\t\t}\n',
+        '',
+    )
+    for dead_trig in (
+        "cheats/active/infinite-ammo",
+        "cheats/art/1",
+        "cheats/art/2",
+        "cheats/art/3",
+        "cheats/art/4",
+        "cheats/art/5",
+        "cheats/art/6",
+        "cheats/art/7",
+        "cheats/art/8",
+        "cheats/experimental/thirdperson",
+        "cheats/experimental/thirdperson_death",
+        "cheats/experimental/thirdperson_restart",
+        "cheats/infa/1",
+        "cheats/planespeed",
+        "cheats/sound/cheat_click",
+    ):
+        txt = re.sub(
+            r'\t+\{"trigger"\n\t+\{name "' + re.escape(dead_trig) + r'"\}\n\t+\}\n',
+            '',
+            txt,
+        )
 
     # 9b. Rewrite cheats/units/mine, cheats/units/mine_ap, and minegetsfilled idempotently:
     #     GEM2 {"spawn"} ignores {tag}, so we select unarmed dropped mines by unique {prop cheat_mine_drop}
@@ -4060,7 +4077,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     # 10b. Keep Paradrop Ammo (cheats/dropammo) on vanilla paradrop_ammo_ger (pure resupply)
     txt = txt.replace('{entity "paradrop_ammo_cheatsmod"}', '{entity "paradrop_ammo_ger"}')
 
-    # 10c. Expand all 10 legacy .mi player-slot blocks from 0..7 to 0..15 idempotently
+    # 10c. Normalize & expand all 10 legacy .mi player-slot blocks cleanly to 0..15 idempotently
+    #      (also repairs original m_cheats.mi shifted/duplicated 0..7 -> 1..8 mappings)
     def expand_legacy_player_block(src, blk_name):
         hdr = f'\t\t\t{{"{blk_name}"'
         s = src.find(hdr)
@@ -4078,9 +4096,9 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         cond_pat = re.compile(
             r'\{condition\s+\{type cmp_i\}\s+\{var "(?:cheat_options-player|cheat_enemyspawn)\$"\}\s+\{op "=="\}\s+\{value (\d+)\}\s*\}'
         )
-        # Strip any previously cloned {value 8..15} sub-blocks for idempotency
-        strip_spans = []
-        val7_span = None
+        # Collect all existing {value 0..15} sub-blocks and capture the cleanest template (value 7)
+        player_spans = []
+        tmpl = None
         for m in re.finditer(r'^\t+\{"if"\n', blk, re.M):
             ms = m.start()
             dd, me = 0, ms
@@ -4097,39 +4115,26 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
             if not cm:
                 continue
             val_num = int(cm.group(1))
-            if 8 <= val_num <= 15:
-                strip_spans.append((ms, me))
-        for ms, me in reversed(strip_spans):
+            if 0 <= val_num <= 15:
+                player_spans.append((ms, me))
+                if val_num == 7:
+                    tmpl = sub
+        assert player_spans and tmpl is not None, f"Missing {{value 7}} player block inside {blk_name} of {label}"
+        first_ms = player_spans[0][0]
+        # Remove all existing 0..15 sub-blocks from back to front
+        for ms, me in reversed(player_spans):
             if me < len(blk) and blk[me] == "\n":
                 me += 1
             blk = blk[:ms] + blk[me:]
-        # Find the {value 7} sub-block and clone for 8..15
-        for m in re.finditer(r'^\t+\{"if"\n', blk, re.M):
-            ms = m.start()
-            dd, me = 0, ms
-            for k in range(ms, len(blk)):
-                if blk[k] == "{":
-                    dd += 1
-                elif blk[k] == "}":
-                    dd -= 1
-                    if dd == 0:
-                        me = k + 1
-                        break
-            sub = blk[ms:me]
-            cm = cond_pat.search(sub)
-            if cm and int(cm.group(1)) == 7:
-                val7_span = (ms, me, sub)
-                break
-        assert val7_span is not None, f"Missing {{value 7}} player block inside {blk_name} of {label}"
-        _ms7, me7, sub7 = val7_span
+        # Regenerate all 16 slots 0..15 cleanly with 1:1 value->player and value->button(p+1)
         clones = []
-        for p in range(8, 16):
-            c = sub7.replace("{value 7}", f"{{value {p}}}")
+        for p in range(16):
+            c = re.sub(r'\{value \d+\}', f'{{value {p}}}', tmpl)
             c = re.sub(r'\{player "\d+"\}', f'{{player "{p}"}}', c)
             c = re.sub(r'cheat_options-player\d+', f'cheat_options-player{p + 1}', c)
             c = re.sub(r'cheat_spawnasplayer\d+', f'cheat_spawnasplayer{p + 1}', c)
-            clones.append("\n" + c)
-        blk = blk[:me7] + "".join(clones) + blk[me7:]
+            clones.append(c + "\n")
+        blk = blk[:first_ms] + "".join(clones) + blk[first_ms:]
         return src[:s] + blk + src[e:]
 
     for legacy_blk in (
@@ -4252,7 +4257,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     assert '"cheat_brit_crew"' in txt and '"cheat_brit_artm"' in txt and '"cheat_infantry_brit"' in txt
     assert '{tag cheat_jpn_crew}' in txt and '{tag cheat_jpn_artm}' in txt
     assert '(include "/cheats/mace_humans.mi")' in txt and '(include "/cheats/mace_human_tags.mi")' in txt
-    assert '{Human "mp/jap/' not in txt, f"Base {label} must not embed MACE mp/jap/ humans directly!"
+    assert '{name "cheats/tanks/american/medium/9"}' in txt, f"US Medium #9 rearm fix missing in {label}"
+    assert 'outdated_game_cheat' not in txt, f"Dead outdated_game_cheat still present in {label}"
     for mval, pref, kind, ctag, entries in roster_data.UK_VEHICLE_CATEGORIES:
         for idx, ent, lbl, cc in entries:
             bname = f"cheat_brit_art_{idx:02d}" if kind == "art" else f"cheat_brit_tank_{pref}_{idx:02d}"
@@ -4403,12 +4409,14 @@ def rewrite_modtanks_entity_mi():
 
 
 def rebuild_map_paks():
-    """Rebuild single.pak (91 maps) and multi.pak (388 maps) cleanly from pure vanilla v1.069.0 + DLC paks."""
+    """Rebuild single.pak (91 maps) and multi.pak (388 maps) from v1.069.0 + DLC + MACE paks."""
     res_dir = os.path.join(GOH_DIR, "resource")
     single_maps = {}
     multi_maps = {}
 
     def collect(pak_path, strip_prefix=""):
+        if not os.path.exists(pak_path):
+            return
         with zipfile.ZipFile(pak_path, "r") as z:
             for item in z.infolist():
                 nl = item.filename.lower()
@@ -4425,6 +4433,8 @@ def rebuild_map_paks():
     collect(os.path.join(res_dir, "map", "multi.pak"))
     for dlc_pak in sorted(glob.glob(os.path.join(res_dir, "*dlc*.pak"))):
         collect(dlc_pak, "map/")
+    # Layer MACE map overrides (16 MACE Frontlines maps) on top of vanilla + DLC
+    collect(os.path.join(MACE_DIR, "resource", "map", "multi.pak"))
 
     def patch_and_write(out_pak, entries_dict, expected_total, expected_dcg):
         tmp_pak = out_pak + ".tmp"
@@ -4443,7 +4453,6 @@ def rebuild_map_paks():
                 else:
                     non_dcg_count += 1
                     inc_line = '(include "/map/cheatsmod/cheats.mi")'
-                assert "type_3a_mine" not in txt, f"Found MACE-only type_3a_mine in vanilla map {rel}!"
                 lines.insert(1, inc_line)
                 out_bytes = ("\r\n".join(lines)).encode("utf-8")
                 dt = orig_item.date_time if orig_item.date_time[0] >= 1980 else (2020, 1, 1, 0, 0, 0)
@@ -4467,7 +4476,7 @@ if __name__ == "__main__":
     rewrite_supply_and_entities()
     generate_custom_button_icons()
     rewrite_modtanks_entity_mi()
-    build_mace_infantry_addon()
+    write_mace_humans_to_main_mod()
     rewrite_cheatsmod_pak()
     rebuild_map_paks()
     print("ALL REWORK STEPS COMPLETED!")
