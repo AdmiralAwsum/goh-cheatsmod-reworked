@@ -37,6 +37,14 @@ def rewrite_localization():
         "c_setplayer_5": "Active Player set to: <e(shadow)><c(ff0000)>5</c></e>",
         "c_setplayer_6": "Active Player set to: <e(shadow)><c(00d319)>6</c></e>",
         "c_setplayer_7": "Active Player set to: <e(shadow)><c(f2c200)>7</c></e>",
+        "c_setplayer_8": "Active Player set to: <e(shadow)><c(0000ff)>8</c></e>",
+        "c_setplayer_9": "Active Player set to: <e(shadow)><c(ff0000)>9</c></e>",
+        "c_setplayer_10": "Active Player set to: <e(shadow)><c(00d319)>10</c></e>",
+        "c_setplayer_11": "Active Player set to: <e(shadow)><c(f2c200)>11</c></e>",
+        "c_setplayer_12": "Active Player set to: <e(shadow)><c(0000ff)>12</c></e>",
+        "c_setplayer_13": "Active Player set to: <e(shadow)><c(ff0000)>13</c></e>",
+        "c_setplayer_14": "Active Player set to: <e(shadow)><c(00d319)>14</c></e>",
+        "c_setplayer_15": "Active Player set to: <e(shadow)><c(f2c200)>15</c></e>",
         "c_weakenemy_0": "Enabled: Instakill Enemies (Infantry & Vehicles)",
         "cheatversion": "<s(25)><c(204 204 204)>CheatsMod <c(40c040)>2.6 Reworked<c(204 204 204)><s(8)>",
         "cheatversion1": "<c(40c040)>v2.6 Reworked",
@@ -50,7 +58,15 @@ def rewrite_localization():
         "Set to player4": "Cheats & spawns target Player 4 (auto-detected; click to switch to Player 5)",
         "Set to player5": "Cheats & spawns target Player 5 (auto-detected; click to switch to Player 6)",
         "Set to player6": "Cheats & spawns target Player 6 (auto-detected; click to switch to Player 7)",
-        "Set to player7": "Cheats & spawns target Player 7 (auto-detected; click to switch to Player 0)",
+        "Set to player7": "Cheats & spawns target Player 7 (auto-detected; click to switch to Player 8)",
+        "Set to player8": "Cheats & spawns target Player 8 (auto-detected; click to switch to Player 9)",
+        "Set to player9": "Cheats & spawns target Player 9 (auto-detected; click to switch to Player 10)",
+        "Set to player10": "Cheats & spawns target Player 10 (auto-detected; click to switch to Player 11)",
+        "Set to player11": "Cheats & spawns target Player 11 (auto-detected; click to switch to Player 12)",
+        "Set to player12": "Cheats & spawns target Player 12 (auto-detected; click to switch to Player 13)",
+        "Set to player13": "Cheats & spawns target Player 13 (auto-detected; click to switch to Player 14)",
+        "Set to player14": "Cheats & spawns target Player 14 (auto-detected; click to switch to Player 15)",
+        "Set to player15": "Cheats & spawns target Player 15 (auto-detected; click to switch to Player 0)",
         "Deploy mines": "AT Mines (x8)",
         "Lay a mine field": "Click on the ground to drop 8 armed Anti-Tank mines",
         "Fast Miner": "Fast Mine Engineer",
@@ -84,18 +100,34 @@ def rewrite_localization():
         else:
             out.append(line)
 
-    # Insert Fast Miner + missing player4..7 & c_setplayer_4..7 tags before final '}'
+    # Insert Fast Miner + missing player4..15 & c_setplayer_4..15 tags before final '}'
     extra_tags = [
         '\t{"Fast Miner" "Fast Mine Engineer"}',
         '\t{"Fast Miner hint" "Click on ground to spawn Engineer with 40 AT + 40 AP instant (0.1s) mines. Hold Shift to queue!"}',
         '\t{"Set to player4" "Cheats & spawns target Player 4 (auto-detected; click to switch to Player 5)"}',
         '\t{"Set to player5" "Cheats & spawns target Player 5 (auto-detected; click to switch to Player 6)"}',
         '\t{"Set to player6" "Cheats & spawns target Player 6 (auto-detected; click to switch to Player 7)"}',
-        '\t{"Set to player7" "Cheats & spawns target Player 7 (auto-detected; click to switch to Player 0)"}',
+        '\t{"Set to player7" "Cheats & spawns target Player 7 (auto-detected; click to switch to Player 8)"}',
+        '\t{"Set to player8" "Cheats & spawns target Player 8 (auto-detected; click to switch to Player 9)"}',
+        '\t{"Set to player9" "Cheats & spawns target Player 9 (auto-detected; click to switch to Player 10)"}',
+        '\t{"Set to player10" "Cheats & spawns target Player 10 (auto-detected; click to switch to Player 11)"}',
+        '\t{"Set to player11" "Cheats & spawns target Player 11 (auto-detected; click to switch to Player 12)"}',
+        '\t{"Set to player12" "Cheats & spawns target Player 12 (auto-detected; click to switch to Player 13)"}',
+        '\t{"Set to player13" "Cheats & spawns target Player 13 (auto-detected; click to switch to Player 14)"}',
+        '\t{"Set to player14" "Cheats & spawns target Player 14 (auto-detected; click to switch to Player 15)"}',
+        '\t{"Set to player15" "Cheats & spawns target Player 15 (auto-detected; click to switch to Player 0)"}',
         '\t{"c_setplayer_4" "Active Player set to: <e(shadow)><c(0000ff)>4</c></e>"}',
         '\t{"c_setplayer_5" "Active Player set to: <e(shadow)><c(ff0000)>5</c></e>"}',
         '\t{"c_setplayer_6" "Active Player set to: <e(shadow)><c(00d319)>6</c></e>"}',
         '\t{"c_setplayer_7" "Active Player set to: <e(shadow)><c(f2c200)>7</c></e>"}',
+        '\t{"c_setplayer_8" "Active Player set to: <e(shadow)><c(0000ff)>8</c></e>"}',
+        '\t{"c_setplayer_9" "Active Player set to: <e(shadow)><c(ff0000)>9</c></e>"}',
+        '\t{"c_setplayer_10" "Active Player set to: <e(shadow)><c(00d319)>10</c></e>"}',
+        '\t{"c_setplayer_11" "Active Player set to: <e(shadow)><c(f2c200)>11</c></e>"}',
+        '\t{"c_setplayer_12" "Active Player set to: <e(shadow)><c(0000ff)>12</c></e>"}',
+        '\t{"c_setplayer_13" "Active Player set to: <e(shadow)><c(ff0000)>13</c></e>"}',
+        '\t{"c_setplayer_14" "Active Player set to: <e(shadow)><c(00d319)>14</c></e>"}',
+        '\t{"c_setplayer_15" "Active Player set to: <e(shadow)><c(f2c200)>15</c></e>"}',
     ]
     for idx in range(len(out) - 1, -1, -1):
         if out[idx].strip() == "}":
@@ -514,7 +546,7 @@ def make_addexp_trigger():
     # Omit {prop human} filter so actor_state targets all alive entities owned by the player
     # (infantry, gun crews, open-top crews, and vehicles) without excluding inactive/linked crews.
     blocks = []
-    for p in range(8):
+    for p in range(16):
         blocks.append(f"""\t\t\t\t\t{{"if"
 \t\t\t\t\t\t{{condition
 \t\t\t\t\t\t\t{{type cmp_i}}
@@ -585,7 +617,7 @@ def make_auto_detect_player_trigger(is_dcg=False):
     """
     conquest_cases = []
     if is_dcg:
-        for p in range(1, 8):
+        for p in range(1, 16):
             conquest_cases.append(f"""\t\t\t\t\t\t{{"case"
 \t\t\t\t\t\t\t{{condition
 \t\t\t\t\t\t\t\t{{type cmp_i}}
@@ -611,7 +643,7 @@ def make_auto_detect_player_trigger(is_dcg=False):
 \t\t\t\t\t\t}}""")
 
     fallback_checks = []
-    for p in (1, 2, 3, 4, 5, 6, 7, 0):
+    for p in (*range(1, 16), 0):
         set_block = f"""\t\t\t\t\t\t\t\t{{"set_i"
 \t\t\t\t\t\t\t\t\t{{var "cheat_options-player$"}}
 \t\t\t\t\t\t\t\t\t{{op "="}}
@@ -746,8 +778,8 @@ def make_auto_detect_player_trigger(is_dcg=False):
 def make_options_player_trigger():
     """Cleanly cycles cheat_options-player$ AND syncs cheat_enemyspawn$, clearing old godmode/aimrange tags."""
     cases = []
-    for p in range(8):
-        nxt = (p + 1) % 8
+    for p in range(16):
+        nxt = (p + 1) % 16
         talk_idx = nxt - 1 if nxt in (1, 2, 3) else (3 if nxt == 0 else nxt)
         cases.append(f"""\t\t\t\t\t\t{{"case"
 \t\t\t\t\t\t\t{{condition
@@ -821,7 +853,7 @@ def make_options_player_trigger():
 def make_godmode_triggers():
     """Tag units given God Mode with cheat_godmode so toggling OFF or changing player clears EVERY buffed unit cleanly."""
     on_blocks = []
-    for p in range(8):
+    for p in range(16):
         on_blocks.append(f"""\t\t\t\t\t{{"if"
 \t\t\t\t\t\t{{condition
 \t\t\t\t\t\t\t{{type cmp_i}}
@@ -1024,7 +1056,7 @@ def make_repair_trigger():
     ]
     tag_blocks = []
     neutralize_blocks = []
-    for p in range(8):
+    for p in range(16):
         tag_blocks.append(f"""\t\t\t\t\t{{"if"
 \t\t\t\t\t\t{{condition
 \t\t\t\t\t\t\t{{type cmp_i}}
@@ -1214,7 +1246,7 @@ def make_repair_trigger():
 def make_destroyarmor_trigger():
     comps = ["gun", "turret", "engine", "trackleft", "trackright"]
     blocks = []
-    for p in range(8):
+    for p in range(16):
         comp_cmds = []
         for c in comps:
             comp_cmds.append(f"""\t\t\t\t\t\t{{"actor_component"
@@ -1280,7 +1312,7 @@ def make_destroyarmor_trigger():
 def make_aimrange_trigger():
     # Tag ONLY the selected cheat_options-player$ slot so AI bots in Conquest/Skirmish NEVER receive Range & Accuracy!
     blocks = []
-    for p in range(8):
+    for p in range(16):
         blocks.append(f"""\t\t\t\t\t{{"if"
 \t\t\t\t\t\t{{condition
 \t\t\t\t\t\t\t{{type cmp_i}}
@@ -1385,7 +1417,7 @@ def make_miner_trigger():
 \t\t\t\t\t\t\t}
 \t\t\t\t\t\t}"""
     player_assign = []
-    for p in range(8):
+    for p in range(16):
         player_assign.append(f"""\t\t\t\t\t{{"if"
 \t\t\t\t\t\t{{condition
 \t\t\t\t\t\t\t{{type cmp_i}}
@@ -1486,7 +1518,7 @@ def make_armory_chest_trigger():
 \t\t\t\t\t\t\t}
 \t\t\t\t\t\t}"""
     player_assign = []
-    for p in range(8):
+    for p in range(16):
         player_assign.append(f"""\t\t\t\t\t{{"if"
 \t\t\t\t\t\t{{condition
 \t\t\t\t\t\t\t{{type cmp_i}}
@@ -3370,9 +3402,54 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         "changecountry_rus": ('""', None, '"Switch spawn roster to USSR"'),
         "changecountry_jap": ('""', None, '"Switch spawn roster to Other / Special"'),
     }
-    for slot_idx in range(1, 9):
-        p_num = slot_idx if slot_idx < 8 else 0
-        nxt_num = (p_num + 1) % 8
+    # Inject cheat_options-player9..16 and cheat_spawnasplayer9..16 buttons (for Players 8..15) idempotently
+    for prefix in ("cheat_options-player", "cheat_spawnasplayer"):
+        for slot_idx in range(9, 17):
+            txt = re.sub(
+                r'\t\t\t\{"' + re.escape(f"{prefix}{slot_idx}") + r'"\n.*?\n\t\t\t\}\n',
+                "",
+                txt,
+                flags=re.S,
+            )
+    opt_p8_anchor = re.search(r'\t\t\t\{"cheat_options-player8"\n.*?\n\t\t\t\}\n', txt, re.S)
+    assert opt_p8_anchor, f"Missing cheat_options-player8 in {label}"
+    extra_opt_btns = "".join(
+        f'\t\t\t{{"cheat_options-player{p + 1}"\n'
+        f'\t\t\t\t{{state hidden}}\n'
+        f'\t\t\t\t{{text " Player : <e(shadow)><c(f2c200)>{p}</c></e>"}}\n'
+        f'\t\t\t\t{{image "whitesnoop/menus/settings/player"}}\n'
+        f'\t\t\t\t{{hint "Cheats & spawns target Player {p} (auto-detected; click to switch to Player {(p + 1) % 16})"}}\n'
+        f'\t\t\t\t{{count -1}}\n'
+        f'\t\t\t\t{{score 0}}\n'
+        f'\t\t\t\t{{delay 0}}\n'
+        f'\t\t\t\t{{eventStart "cheat_click"}}\n'
+        f'\t\t\t\t{{eventEnd "cheats/settings/player"}}\n'
+        f'\t\t\t}}\n'
+        for p in range(8, 16)
+    )
+    txt = txt[: opt_p8_anchor.end()] + extra_opt_btns + txt[opt_p8_anchor.end() :]
+
+    sp_p8_anchor = re.search(r'\t\t\t\{"cheat_spawnasplayer8"\n.*?\n\t\t\t\}\n', txt, re.S)
+    assert sp_p8_anchor, f"Missing cheat_spawnasplayer8 in {label}"
+    extra_sp_btns = "".join(
+        f'\t\t\t{{"cheat_spawnasplayer{p + 1}"\n'
+        f'\t\t\t\t{{state hidden}}\n'
+        f'\t\t\t\t{{text "Player : <e(shadow)><c(f2c200)>{p}</c></e>"}}\n'
+        f'\t\t\t\t{{image "whitesnoop/menus/settings/spawnasplayer"}}\n'
+        f'\t\t\t\t{{hint "Spawned units belong to Player {p} (auto-detected; click to switch to Player {(p + 1) % 16})"}}\n'
+        f'\t\t\t\t{{count -1}}\n'
+        f'\t\t\t\t{{score 0}}\n'
+        f'\t\t\t\t{{delay 0}}\n'
+        f'\t\t\t\t{{eventStart "cheat_click"}}\n'
+        f'\t\t\t\t{{eventEnd "cheat_playertype_set"}}\n'
+        f'\t\t\t}}\n'
+        for p in range(8, 16)
+    )
+    txt = txt[: sp_p8_anchor.end()] + extra_sp_btns + txt[sp_p8_anchor.end() :]
+
+    for slot_idx in range(1, 17):
+        p_num = 0 if slot_idx == 8 else (slot_idx if slot_idx < 8 else slot_idx - 1)
+        nxt_num = (p_num + 1) % 16
         button_updates[f"cheat_spawnasplayer{slot_idx}"] = (
             None,
             None,
@@ -3836,7 +3913,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
 \t\t\t\t\t\t\t}
 \t\t\t\t\t\t}"""
     mine_arm_blocks = []
-    for p in range(8):
+    for p in range(16):
         mine_arm_blocks.append(f"""\t\t\t\t{{"if"
 \t\t\t\t\t{{condition
 \t\t\t\t\t\t{{type cmp_i}}
@@ -3887,7 +3964,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
 \t\t\t\t\t\t\t\t\t}
 \t\t\t\t\t\t\t\t}"""
     infammo_player_blocks = []
-    for p in range(8):
+    for p in range(16):
         infammo_player_blocks.append(f"""\t\t\t\t\t\t\t{{"if"
 \t\t\t\t\t\t\t\t{{condition
 \t\t\t\t\t\t\t\t\t{{type cmp_i}}
@@ -3982,6 +4059,109 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
 
     # 10b. Keep Paradrop Ammo (cheats/dropammo) on vanilla paradrop_ammo_ger (pure resupply)
     txt = txt.replace('{entity "paradrop_ammo_cheatsmod"}', '{entity "paradrop_ammo_ger"}')
+
+    # 10c. Expand all 10 legacy .mi player-slot blocks from 0..7 to 0..15 idempotently
+    def expand_legacy_player_block(src, blk_name):
+        hdr = f'\t\t\t{{"{blk_name}"'
+        s = src.find(hdr)
+        assert s != -1, f"Missing legacy block {blk_name} in {label}"
+        d, e = 0, s
+        for k in range(s, len(src)):
+            if src[k] == "{":
+                d += 1
+            elif src[k] == "}":
+                d -= 1
+                if d == 0:
+                    e = k + 1
+                    break
+        blk = src[s:e]
+        cond_pat = re.compile(
+            r'\{condition\s+\{type cmp_i\}\s+\{var "(?:cheat_options-player|cheat_enemyspawn)\$"\}\s+\{op "=="\}\s+\{value (\d+)\}\s*\}'
+        )
+        # Strip any previously cloned {value 8..15} sub-blocks for idempotency
+        strip_spans = []
+        val7_span = None
+        for m in re.finditer(r'^\t+\{"if"\n', blk, re.M):
+            ms = m.start()
+            dd, me = 0, ms
+            for k in range(ms, len(blk)):
+                if blk[k] == "{":
+                    dd += 1
+                elif blk[k] == "}":
+                    dd -= 1
+                    if dd == 0:
+                        me = k + 1
+                        break
+            sub = blk[ms:me]
+            cm = cond_pat.search(sub)
+            if not cm:
+                continue
+            val_num = int(cm.group(1))
+            if 8 <= val_num <= 15:
+                strip_spans.append((ms, me))
+        for ms, me in reversed(strip_spans):
+            if me < len(blk) and blk[me] == "\n":
+                me += 1
+            blk = blk[:ms] + blk[me:]
+        # Find the {value 7} sub-block and clone for 8..15
+        for m in re.finditer(r'^\t+\{"if"\n', blk, re.M):
+            ms = m.start()
+            dd, me = 0, ms
+            for k in range(ms, len(blk)):
+                if blk[k] == "{":
+                    dd += 1
+                elif blk[k] == "}":
+                    dd -= 1
+                    if dd == 0:
+                        me = k + 1
+                        break
+            sub = blk[ms:me]
+            cm = cond_pat.search(sub)
+            if cm and int(cm.group(1)) == 7:
+                val7_span = (ms, me, sub)
+                break
+        assert val7_span is not None, f"Missing {{value 7}} player block inside {blk_name} of {label}"
+        _ms7, me7, sub7 = val7_span
+        clones = []
+        for p in range(8, 16):
+            c = sub7.replace("{value 7}", f"{{value {p}}}")
+            c = re.sub(r'\{player "\d+"\}', f'{{player "{p}"}}', c)
+            c = re.sub(r'cheat_options-player\d+', f'cheat_options-player{p + 1}', c)
+            c = re.sub(r'cheat_spawnasplayer\d+', f'cheat_spawnasplayer{p + 1}', c)
+            clones.append("\n" + c)
+        blk = blk[:me7] + "".join(clones) + blk[me7:]
+        return src[:s] + blk + src[e:]
+
+    for legacy_blk in (
+        "cheat_reinf_inf",
+        "spawnasenemy",
+        "cheat_reinf_after",
+        "cheats/active/fuel_on",
+        "cheats/active/weakenemy",
+        "cheats/active/weakenemyoff",
+        "cheats/units/armory",
+        "cheat_menu/show/100:options",
+        "cheat_menu/show/100:options_s",
+        "cheat_menu/show/2:playerset",
+    ):
+        txt = expand_legacy_player_block(txt, legacy_blk)
+
+    # Expand cheats/playertype_set wraparound from > 7 to > 15
+    pts_hdr = '\t\t\t{"cheats/playertype_set"'
+    pts_s = txt.find(pts_hdr)
+    assert pts_s != -1, f"Missing cheats/playertype_set in {label}"
+    pts_d, pts_e = 0, pts_s
+    for k in range(pts_s, len(txt)):
+        if txt[k] == "{":
+            pts_d += 1
+        elif txt[k] == "}":
+            pts_d -= 1
+            if pts_d == 0:
+                pts_e = k + 1
+                break
+    pts_blk = txt[pts_s:pts_e].replace('{op ">"}\n\t\t\t\t\t\t\t{value 7}', '{op ">"}\n\t\t\t\t\t\t\t{value 15}')
+    assert "{value 15}" in pts_blk, f"Failed to expand cheats/playertype_set wraparound to 15 in {label}"
+    txt = txt[:pts_s] + pts_blk + txt[pts_e:]
 
     # 11. Add {delay 1} to continuous triggers (godmodecheckon, weakenemy, fuel_on) so they don't run 60x/sec
     #     AND strip any legacy blanket {state user_control} blocks so AI bots in Conquest/Skirmish are NEVER buffed!
@@ -4088,6 +4268,8 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
     assert '"cheat_deletet"' not in txt, f"Typo cheat_deletet still present in {label}"
     assert '{entity "paradrop_ammo_ger"}' in txt and '{entity "paradrop_ammo_cheatsmod"}' not in txt, f"Expected vanilla paradrop_ammo_ger in {label}"
     assert '{"cheat_armory"' in txt and '{name cheat_armory}' in txt and '{entity "armory_cheatsmod"}' in txt, f"Missing Armory Chest wiring in {label}"
+    assert '{player "15"}' in txt and '{value 15}' in txt, f"Missing player 15 support in {label}"
+    assert '{"cheat_options-player16"' in txt and '{"cheat_spawnasplayer16"' in txt, f"Missing player 16 buttons in {label}"
     assert '0xf006' in txt and '0xa00b' in txt
 
     print(f"Patched {label}: addexp={ok1}, destroyarmor={ok2}, aimrange={ok3}, braces OK ({opens}), vars OK (undeclared={sorted(undeclared)}), wps={declared_wps}, zero Chinese.")

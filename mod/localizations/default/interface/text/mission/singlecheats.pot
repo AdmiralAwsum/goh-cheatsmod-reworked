@@ -188,9 +188,25 @@ Current Player: <e(shadow)><c(f2c200)>3</c></e>"}
 	{"Set to player4" "Cheats & spawns target Player 4 (auto-detected; click to switch to Player 5)"}
 	{"Set to player5" "Cheats & spawns target Player 5 (auto-detected; click to switch to Player 6)"}
 	{"Set to player6" "Cheats & spawns target Player 6 (auto-detected; click to switch to Player 7)"}
-	{"Set to player7" "Cheats & spawns target Player 7 (auto-detected; click to switch to Player 0)"}
+	{"Set to player7" "Cheats & spawns target Player 7 (auto-detected; click to switch to Player 8)"}
 	{"c_setplayer_4" "Active Player set to: <e(shadow)><c(0000ff)>4</c></e>"}
 	{"c_setplayer_5" "Active Player set to: <e(shadow)><c(ff0000)>5</c></e>"}
 	{"c_setplayer_6" "Active Player set to: <e(shadow)><c(00d319)>6</c></e>"}
 	{"c_setplayer_7" "Active Player set to: <e(shadow)><c(f2c200)>7</c></e>"}
+	{"Set to player8" "Cheats & spawns target Player 8 (auto-detected; click to switch to Player 9)"}
+	{"Set to player9" "Cheats & spawns target Player 9 (auto-detected; click to switch to Player 10)"}
+	{"Set to player10" "Cheats & spawns target Player 10 (auto-detected; click to switch to Player 11)"}
+	{"Set to player11" "Cheats & spawns target Player 11 (auto-detected; click to switch to Player 12)"}
+	{"Set to player12" "Cheats & spawns target Player 12 (auto-detected; click to switch to Player 13)"}
+	{"Set to player13" "Cheats & spawns target Player 13 (auto-detected; click to switch to Player 14)"}
+	{"Set to player14" "Cheats & spawns target Player 14 (auto-detected; click to switch to Player 15)"}
+	{"Set to player15" "Cheats & spawns target Player 15 (auto-detected; click to switch to Player 0)"}
+	{"c_setplayer_8" "Active Player set to: <e(shadow)><c(0000ff)>8</c></e>"}
+	{"c_setplayer_9" "Active Player set to: <e(shadow)><c(ff0000)>9</c></e>"}
+	{"c_setplayer_10" "Active Player set to: <e(shadow)><c(00d319)>10</c></e>"}
+	{"c_setplayer_11" "Active Player set to: <e(shadow)><c(f2c200)>11</c></e>"}
+	{"c_setplayer_12" "Active Player set to: <e(shadow)><c(0000ff)>12</c></e>"}
+	{"c_setplayer_13" "Active Player set to: <e(shadow)><c(ff0000)>13</c></e>"}
+	{"c_setplayer_14" "Active Player set to: <e(shadow)><c(00d319)>14</c></e>"}
+	{"c_setplayer_15" "Active Player set to: <e(shadow)><c(f2c200)>15</c></e>"}
 }
