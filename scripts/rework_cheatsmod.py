@@ -179,7 +179,7 @@ msgid "OP Armory & Equipment Chest"
 msgstr ""
 
 msgctxt "info/special/armory_cheatsmod"
-msgid "<c(c3baae)>All-Faction Weapons & Ammo (No Auto-Resupply)</c>"
+msgid "<c(c3baae)>99x All-Faction Weapons & Ammo (No Auto-Resupply)</c>"
 msgstr ""
 
 msgctxt "desc/stuff/m1a1_cheat mine"
@@ -284,92 +284,94 @@ def rewrite_supply_and_entities():
 \t\t\t{weight 10000000}
 
 \t\t\t;// 1. Anti-Tank Launchers & AT Rifles + Ammo (All 5 Factions)
-\t\t\t{item "panzershreck_54 weapon" filled}
+\t\t\t{item "panzershreck_54 weapon" 99 filled}
 \t\t\t{item "panzershreck ammo" 200}
-\t\t\t{item "panzerfaust_100 weapon" filled}
-\t\t\t{item "bazooka_m9a1" filling "bazooka ammo heatb" 1}
+\t\t\t{item "panzerfaust_100 weapon" 99 filled}
+\t\t\t{item "bazooka_m9a1" 99 filling "bazooka ammo heatb" 1}
 \t\t\t{item "bazooka ammo heatb" 200}
 \t\t\t{item "bazooka ammo wp" 99}
-\t\t\t{item "recoilless_m18" filling "recoilless ammo heat" 1}
+\t\t\t{item "recoilless_m18" 99 filling "recoilless ammo heat" 1}
 \t\t\t{item "recoilless ammo heat" 200}
 \t\t\t{item "recoilless ammo he" 99}
-\t\t\t{item "piat" filling "piat_bomb ammo heata" 1}
+\t\t\t{item "piat" 99 filling "piat_bomb ammo heata" 1}
 \t\t\t{item "piat_bomb ammo heata" 200}
-\t\t\t{item "ptrs" filled}
+\t\t\t{item "ptrs" 99 filled}
 \t\t\t{item "atrifle_rus ammo" 500}
-\t\t\t{item "boys_mk1" filling "atrifle_eng ap2 ammo" 5}
+\t\t\t{item "boys_mk1" 99 filling "atrifle_eng ap2 ammo" 5}
 \t\t\t{item "atrifle_eng ap2 ammo" 500}
-\t\t\t{item "pzb_39" filled}
+\t\t\t{item "pzb_39" 99 filled}
 \t\t\t{item "atrifle_ger ammo" 500}
 
 \t\t\t;// 2. Assault Rifles & Elite Full-Auto + Ammo (All 5 Factions)
-\t\t\t{item "stg44_scope" filled}
-\t\t\t{item "stg44" filled}
+\t\t\t{item "stg44_scope" 99 filled}
+\t\t\t{item "stg44" 99 filled}
 \t\t\t{item "stg44 ammo" 5000}
-\t\t\t{item "fg42_scope" filled}
+\t\t\t{item "fg42_scope" 99 filled}
 \t\t\t{item "fg42 ammo" 5000}
-\t\t\t{item "avt40" filled}
+\t\t\t{item "avt40" 99 filling "rifle_rus svt ammo" 10}
 \t\t\t{item "rifle_rus svt ammo" 3000}
-\t\t\t{item "ppsh41_drum" filled}
+\t\t\t{item "ppsh41_drum" 99 filled}
 \t\t\t{item "ppsh_drum ammo" 5000}
-\t\t\t{item "bar_bipod" filled}
+\t\t\t{item "bar_bipod" 99 filled}
 \t\t\t{item "bar_mag ammo" 3000}
-\t\t\t{item "thompson_m1928a1_50" filled}
+\t\t\t{item "thompson_m1928a1_50" 99 filling "thompson_mag drum ammo" 50}
 \t\t\t{item "thompson_mag drum ammo" 5000}
-\t\t\t{item "m1_carbine" filled}
+\t\t\t{item "m1_carbine" 99 filled}
 \t\t\t{item "m1_carbine_mag ammo" 3000}
-\t\t\t{item "suomi_m31_sjr_drum" filled}
+\t\t\t{item "suomi_m31_sjr_drum" 99 filled}
 \t\t\t{item "suomi_drum ammo" 5000}
-\t\t\t{item "lanchester_mk1_2" filled}
+\t\t\t{item "lanchester_mk1_2" 99 filling "lanchester_mag eng_smg ammo" 50}
 \t\t\t{item "lanchester_mag eng_smg ammo" 5000}
-\t\t\t{item "sten_mk6" filled}
+\t\t\t{item "sten_mk6" 99 filling "sten_mag eng_smg ammo" 32}
 \t\t\t{item "sten_mag eng_smg ammo" 3000}
-\t\t\t{item "de_lisle_carbine" filled}
+\t\t\t{item "de_lisle_carbine" 99 filled}
 \t\t\t{item "de_lisle_carbine_mag ammo" 1000}
 
 \t\t\t;// 3. Portable Machine Guns + Ammo (All 5 Factions)
-\t\t\t{item "mg42_belt" filling "ammo mgun_ger belt ap" 100}
+\t\t\t{item "mg42_belt" 99 filling "ammo mgun_ger belt ap" 100}
 \t\t\t{item "ammo mgun_ger belt ap" 9999}
-\t\t\t{item "browning_m19a6" filled}
+\t\t\t{item "browning_m19a6" 99 filled}
 \t\t\t{item "ammo mgun_usa belt" 9999}
-\t\t\t{item "dt_bipod" filled}
+\t\t\t{item "dt_bipod" 99 filling "mgun_rus dt ammo" 63}
 \t\t\t{item "mgun_rus dt ammo" 5000}
-\t\t\t{item "dp_bipod" filled}
+\t\t\t{item "dp_bipod" 99 filling "mgun_rus dp ammo" 47}
 \t\t\t{item "mgun_rus dp ammo" 5000}
-\t\t\t{item "bren_mk2_drum" filled}
+\t\t\t{item "bren_mk2_drum" 99 filled}
 \t\t\t{item "ammo bren_drum_mag" 5000}
-\t\t\t{item "m26" filled}
+\t\t\t{item "m26" 99 filled}
 \t\t\t{item "m26 ammo" 3000}
 
 \t\t\t;// 4. Semi-Auto & Elite Sniper Rifles + Ammo (All 5 Factions)
-\t\t\t{item "g43_scope" filled}
+\t\t\t{item "g43_scope" 99 filling "rifle_ger gewehr ammo" 10}
 \t\t\t{item "rifle_ger gewehr ammo" 2000}
-\t\t\t{item "svt40" filled}
-\t\t\t{item "mosin_scope" filled}
-\t\t\t{item "mosin_m27_scope" filled}
+\t\t\t{item "k98_scope" 99 filling "rifle_ger clip ammo" 5}
+\t\t\t{item "rifle_ger clip ammo" 2000}
+\t\t\t{item "svt40" 99 filling "rifle_rus svt ammo" 10}
+\t\t\t{item "mosin_scope" 99 filled}
+\t\t\t{item "mosin_m27_scope" 99 filled}
 \t\t\t{item "rifle_rus clip ammo" 2000}
-\t\t\t{item "m1903a4" filling "rifle_usa clip ap ammo" 5}
+\t\t\t{item "m1903a4" 99 filling "rifle_usa clip ap ammo" 5}
 \t\t\t{item "rifle_usa clip ap ammo" 2000}
-\t\t\t{item "enfield_no4_mk1t" filled}
+\t\t\t{item "enfield_no4_mk1t" 99 filled}
 \t\t\t{item "rifle_eng clip ammo" 2000}
 
 \t\t\t;// 5. OP Special Gear (Body Armor, Flamethrowers + Fuel, Off-Map Artillery Flares, Silenced Pistol + Ammo)
-\t\t\t{item "sn40_body_armor"}
-\t\t\t{item "fmw_41_flame_thrower" filled}
-\t\t\t{item "roks_3_flame_thrower" filled}
-\t\t\t{item "m2_flame_thrower" filled}
+\t\t\t{item "sn40_body_armor" 99}
+\t\t\t{item "fmw_41_flame_thrower" 99 filled}
+\t\t\t{item "roks_3_flame_thrower" 99 filled}
+\t\t\t{item "m2_flame_thrower" 99 filled}
 \t\t\t{item "ammo flame_thrower" 9900}
-\t\t\t{item "flaregun_anm8" filling "flare_usa artillery_240" 1}
+\t\t\t{item "flaregun_anm8" 99 filling "flare_usa artillery_240" 1}
 \t\t\t{item "flare_usa artillery_240" 99}
 \t\t\t{item "flare_usa artillery_203_vt" 99}
-\t\t\t{item "welrod" filled}
+\t\t\t{item "welrod" 99 filled}
 \t\t\t{item "7_65mm_pistol ammo" 1000}
 
-\t\t\t;// 6. Heavy Charges, AT Grenades, WP, Smokes & Frags
-\t\t\t{item "geballteladung_3kg" 10}
-\t\t\t{item "satchel_charge_usa" 10}
-\t\t\t{item "satchel_charge_rus" 10}
-\t\t\t{item "dynamite_ger_x7" 10}
+\t\t\t;// 6. Heavy Charges, AT Grenades, WP, Smokes & Frags (All 99x)
+\t\t\t{item "geballteladung_3kg" 99}
+\t\t\t{item "satchel_charge_usa" 99}
+\t\t\t{item "satchel_charge_rus" 99}
+\t\t\t{item "dynamite_ger_x7" 99}
 \t\t\t{item "hafthohlladung grenade" 99}
 \t\t\t{item "m24_geballteladung grenade" 99}
 \t\t\t{item "rpg43 grenade" 99}
@@ -383,20 +385,20 @@ def rewrite_supply_and_entities():
 \t\t\t{item "mk2 grenade" 99}
 \t\t\t{item "f1 grenade" 99}
 
-\t\t\t;// 7. Pioneer, Medical, Recon, Tank Sandbags, Medic Tent & Instant 0.1s Cheat Mines
-\t\t\t{item "repair_kit" 5}
-\t\t\t{item "morphine" 4}
-\t\t\t{item "bandage_ger" 4}
-\t\t\t{item "bandage_usa" 4}
-\t\t\t{item "bandage_rus" 4}
-\t\t\t{item "bandage_eng" 4}
-\t\t\t{item "bandage_fin" 4}
-\t\t\t{item "mine_detector"}
-\t\t\t{item "wirecutters"}
-\t\t\t{item "binocular"}
-\t\t\t{item "shovel_ger"}
-\t\t\t{item "sandbag_vehicle"}
-\t\t\t{item "tent_kit" 5}
+\t\t\t;// 7. Pioneer, Medical, Recon, Tank Sandbags, Medic Tent & Instant 0.1s Cheat Mines (All 99x)
+\t\t\t{item "repair_kit" 99}
+\t\t\t{item "morphine" 99}
+\t\t\t{item "bandage_ger" 99}
+\t\t\t{item "bandage_usa" 99}
+\t\t\t{item "bandage_rus" 99}
+\t\t\t{item "bandage_eng" 99}
+\t\t\t{item "bandage_fin" 99}
+\t\t\t{item "mine_detector" 99}
+\t\t\t{item "wirecutters" 99}
+\t\t\t{item "binocular" 99}
+\t\t\t{item "shovel_ger" 99}
+\t\t\t{item "sandbag_vehicle" 99}
+\t\t\t{item "tent_kit" 99}
 \t\t\t{item "mine m1a1_cheat" 99}
 \t\t\t{item "mine s_cheat" 99}
 \t\t}
@@ -3317,7 +3319,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
 \t\t\t\t{state hidden}
 \t\t\t\t{text "Armory Chest"}
 \t\t\t\t{image inf_crate_usa}
-\t\t\t\t{hint "Click on ground to spawn OP Armory Chest (all-faction weapons, gear & ammo - no auto-resupply)"}
+\t\t\t\t{hint "Click on ground to spawn OP Armory Chest (99x all-faction weapons, gear & ammo - no auto-resupply)"}
 \t\t\t\t{count -1}
 \t\t\t\t{score 0}
 \t\t\t\t{delay 0}
@@ -3337,7 +3339,7 @@ def patch_mi_content(raw_txt, label, is_dcg=False):
         "cheatmenu_1": ('"Spawn Units"', '"whitesnoop/cheats/menu_spawn"', '"Spawn infantry, squads, BTRs, tanks, artillery, aircraft, or support tools"'),
         "cheatmenu_2": ('"Cheats"', '"whitesnoop/cheats/menu_cheats"', '"Combat cheats: God Mode, Infinite Ammo, Range, Instakill, Max Veterancy, Repairs, Instant Win"'),
         "cheatmenu_3": ('"Settings"', '"whitesnoop/cheats/menu_settings"', '"Player slot override (0-15) and aircraft spawn altitude"'),
-        "cheat_armory": ('"Armory Chest"', None, '"Click on ground to spawn OP Armory Chest (all-faction weapons, gear & ammo - no auto-resupply)"'),
+        "cheat_armory": ('"Armory Chest"', None, '"Click on ground to spawn OP Armory Chest (99x all-faction weapons, gear & ammo - no auto-resupply)"'),
         "cheatspawnmenu_support": ('"Support"', '"whitesnoop/cheats/menu_support"', '"Ammo Boxes, Armory Chest, Fast Mine Engineer, AT/AP Mines, Artillery, Mortar & Clear Cheated"'),
         "cheatspawnmenu_infantry": ('"Infantry"', None, '"Spawn single soldiers or full infantry squads"'),
         "cheatspawnmenu_vehicles": ('"Tanks & Vehicles"', None, '"Spawn BTRs, light, medium, or heavy tanks"'),
